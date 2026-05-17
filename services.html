@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Services — Movaix Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .page-hero { padding: 180px 48px 100px; background: #f2f1f7; text-align: center; }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor-blob" id="cursorBlob"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Navbar -->
+<header class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+      <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>
+      <path d="M4 8L16 4L28 8V16C28 22.627 22.627 28 16 28C9.373 28 4 22.627 4 16V8Z" fill="url(#lg1)" opacity=".2"/>
+      <path d="M10 14L14 10L18 14L22 10" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 19L16 13L22 19" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span style="color:#000">Movaix Studio</span>
+  </a>
+  <a href="index.html" class="cta-pill mag" style="font-size:0.75rem; padding:10px 20px; background:#000; color:#fff">
+    Back to Home <span class="arrow">↖</span>
+  </a>
+</header>
+
+<div class="page-hero">
+  <p class="sec-label">Our Capabilities</p>
+  <h1 class="sec-title">What We <em>Do</em></h1>
+</div>
+
+<section class="services" style="padding-top: 0;">
+  <div class="svc-grid">
+    <div class="svc-card mag reveal">
+      <span class="svc-n">01</span>
+      <svg class="svc-icon" width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="4" y="9" width="32" height="23" rx="3" stroke="#6EA8FF" stroke-width="1.5"/><path d="M4 16h32" stroke="#6EA8FF" stroke-width="1.5"/><circle cx="9" cy="12.5" r="1.5" fill="#6EA8FF"/><circle cx="14" cy="12.5" r="1.5" fill="#8B5CFF"/></svg>
+      <h3 class="svc-title">Website Development</h3>
+      <p class="svc-desc">Bespoke digital architectures that perform as beautifully as they look. Every pixel purposeful.</p>
+      <span class="svc-arrow">↗</span>
+      <div class="svc-glow" style="--gc:#6EA8FF"></div>
+    </div>
+    <div class="svc-card mag reveal">
+      <span class="svc-n">02</span>
+      <svg class="svc-icon" width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M9 20c0-6.075 4.925-11 11-11s11 4.925 11 11" stroke="#8B5CFF" stroke-width="1.5" stroke-linecap="round"/><circle cx="20" cy="20" r="4" stroke="#8B5CFF" stroke-width="1.5"/><path d="M13 26l-4 4M27 26l4 4" stroke="#8B5CFF" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <h3 class="svc-title">Automation Systems</h3>
+      <p class="svc-desc">Intelligent workflows that eliminate friction and scale your operations effortlessly.</p>
+      <span class="svc-arrow">↗</span>
+      <div class="svc-glow" style="--gc:#8B5CFF"></div>
+    </div>
+    <div class="svc-card mag reveal">
+      <span class="svc-n">03</span>
+      <svg class="svc-icon" width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M20 6v5M20 29v5M6 20h5M29 20h5" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round"/><circle cx="20" cy="20" r="7" stroke="#a78bfa" stroke-width="1.5"/><circle cx="20" cy="20" r="2.5" fill="#a78bfa"/></svg>
+      <h3 class="svc-title">AI Experiences</h3>
+      <p class="svc-desc">Next-gen interactions powered by AI — chatbots, smart recommendations, adaptive interfaces.</p>
+      <span class="svc-arrow">↗</span>
+      <div class="svc-glow" style="--gc:#a78bfa"></div>
+    </div>
+    <div class="svc-card mag reveal">
+      <span class="svc-n">04</span>
+      <svg class="svc-icon" width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="5" y="5" width="13" height="13" rx="2" stroke="#6EA8FF" stroke-width="1.5"/><rect x="22" y="5" width="13" height="13" rx="2" stroke="#8B5CFF" stroke-width="1.5"/><rect x="5" y="22" width="13" height="13" rx="2" stroke="#8B5CFF" stroke-width="1.5"/><rect x="22" y="22" width="13" height="13" rx="2" stroke="#a78bfa" stroke-width="1.5"/></svg>
+      <h3 class="svc-title">UI/UX Design</h3>
+      <p class="svc-desc">Design systems and interfaces that delight users and convert browsers into loyal customers.</p>
+      <span class="svc-arrow">↗</span>
+      <div class="svc-glow" style="--gc:#6EA8FF"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-mesh">
+    <div class="blob fb1"></div><div class="blob fb2"></div>
+  </div>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <p class="sec-label">Ready?</p>
+      <h2 class="footer-cta">Let's Build Something<br><em>Modern</em></h2>
+    </div>
+    <div class="footer-links">
+      <div class="fl-group">
+        <span class="fl-title">Contact via WhatsApp</span>
+        <a href="https://wa.me/917249461270" target="_blank" class="fl">+91 7249461270</a>
+        <a href="https://wa.me/918263019478" target="_blank" class="fl">+91 8263019478</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-logo">
+        <span>Movaix Studio</span>
+      </div>
+      <p class="footer-copy">© 2026 Movaix Studio.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

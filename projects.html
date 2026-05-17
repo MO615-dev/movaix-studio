@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Projects — Movaix Studio</title>
+  <meta name="description" content="Selected works by Movaix Studio — premium websites, AI experiences, and automation systems."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── Page Hero ── */
+    body { cursor: none; background: #f5f4f0; }
+
+    .page-hero {
+      padding: 180px 48px 80px;
+      background: #e9e8f2;
+      text-align: left;
+    }
+    .page-hero .sec-label { margin-bottom: 12px; }
+    .page-hero .sec-title { color: #000; font-size: clamp(2.8rem,6vw,6rem); }
+
+    /* ── Morphing Cursor Trailer ── */
+    #morphCursor {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 99999;
+      mix-blend-mode: difference;
+    }
+    #morphCursor .cursor-main {
+      position: absolute;
+      width: 20px; height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition:
+        width .45s cubic-bezier(.34,1.56,.64,1),
+        height .45s cubic-bezier(.34,1.56,.64,1),
+        border-radius .45s cubic-bezier(.34,1.56,.64,1),
+        background .3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #morphCursor .cursor-main.on-project {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #fff;
+      mix-blend-mode: difference;
+    }
+    #morphCursor .cursor-label {
+      font-family: 'Syne', sans-serif;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #000;
+      white-space: nowrap;
+      opacity: 0;
+      transform: scale(.6);
+      transition: opacity .3s, transform .3s;
+    }
+    #morphCursor .cursor-main.on-project .cursor-label {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Trailer dots */
+    .trail-dot {
+      position: fixed;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #000;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      transition: opacity .5s;
+    }
+
+    /* ── Projects Grid — full rebuild ── */
+    .projects-page {
+      padding: 80px 48px 140px;
+      background: #f5f4f0;
+    }
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+
+    .proj-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: none;
+      background: #111;
+    }
+    .proj-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.35);
+      transition: background .6s;
+      z-index: 1;
+    }
+    .proj-card:hover::after {
+      background: rgba(0,0,0,.55);
+    }
+
+    /* Mockup visual fills the card */
+    .proj-card-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .9s cubic-bezier(.16,1,.3,1);
+    }
+    .proj-card:hover .proj-card-bg {
+      transform: scale(1.08);
+    }
+
+    /* Card info overlay */
+    .proj-card-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px;
+      z-index: 2;
+      transform: translateY(12px);
+      transition: transform .5s cubic-bezier(.16,1,.3,1);
+    }
+    .proj-card:hover .proj-card-info {
+      transform: translateY(0);
+    }
+    .proj-card-num {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      color: rgba(255,255,255,.4);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .proj-card-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      letter-spacing: -.02em;
+    }
+    .proj-card-cat {
+      font-size: .82rem;
+      color: rgba(255,255,255,.5);
+      font-weight: 500;
+    }
+
+    /* Reveal line accent on hover */
+    .proj-card-line {
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: #fff;
+      transition: width .6s cubic-bezier(.16,1,.3,1);
+      z-index: 3;
+    }
+    .proj-card:hover .proj-card-line { width: 100%; }
+
+    /* Large featured card spans full width */
+    .proj-card.featured {
+      grid-column: span 2;
+      aspect-ratio: 21/8;
+    }
+
+    /* ── Mockup visuals inside cards ── */
+    .card-mock {
+      width: 72%;
+      max-width: 380px;
+      background: rgba(255,255,255,.07);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,.5);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .card-mock-bar {
+      height: 28px;
+      background: rgba(255,255,255,.06);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+    }
+    .card-mock-bar span {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.2);
+    }
+    .card-mock-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cml { height: 8px; border-radius: 4px; background: rgba(255,255,255,.1); }
+    .cmb { height: 60px; border-radius: 8px; }
+    .cmg { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .cmg div { height: 36px; border-radius: 6px; background: rgba(255,255,255,.07); }
+
+    /* ── Stats row below grid ── */
+    .proj-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid rgba(0,0,0,.08);
+      margin-top: 80px;
+    }
+    .proj-stat {
+      padding: 48px 32px;
+      border-right: 1px solid rgba(0,0,0,.08);
+    }
+    .proj-stat:last-child { border-right: none; }
+    .proj-stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 800;
+      color: #000;
+      letter-spacing: -.04em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .proj-stat-label {
+      font-size: .85rem;
+      color: rgba(0,0,0,.45);
+      font-weight: 500;
+    }
+
+    /* Responsive */
+    @media(max-width:800px) {
+      .proj-grid { grid-template-columns: 1fr; gap: 2px; }
+      .proj-card.featured { grid-column: span 1; aspect-ratio: 4/3; }
+      .proj-stats { grid-template-columns: repeat(2,1fr); }
+      .page-hero { padding: 140px 24px 60px; }
+      .projects-page { padding: 40px 24px 100px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ ADAPTIVE MORPHING CURSOR TRAILER ═══ -->
+<div id="morphCursor">
+  <div class="cursor-main" id="cursorMain">
+    <span class="cursor-label">View →</span>
+  </div>
+</div>
+
+<!-- Navbar -->
+<header class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+      <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>
+      <path d="M4 8L16 4L28 8V16C28 22.627 22.627 28 16 28C9.373 28 4 22.627 4 16V8Z" fill="url(#lg1)" opacity=".2"/>
+      <path d="M10 14L14 10L18 14L22 10" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 19L16 13L22 19" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span style="color:#000">Movaix Studio</span>
+  </a>
+  <a href="index.html" class="cta-pill" style="font-size:0.75rem;padding:10px 20px;background:#000;color:#fff;border-radius:100px;">
+    Back to Home <span>↖</span>
+  </a>
+</header>
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <p class="sec-label">Our Portfolio</p>
+  <h1 class="sec-title">Selected <em>Works</em></h1>
+</div>
+
+<!-- Projects Grid -->
+<section class="projects-page">
+  <div class="proj-grid">
+
+    <!-- Card 01 — Featured wide -->
+    <article class="proj-card featured" data-project="01">
+      <div class="proj-card-bg" style="background:linear-gradient(135deg,#0d1a3a 0%,#1a0528 50%,#0a1a3a 100%)">
+        <div class="card-mock">
+          <div class="card-mock-bar"><span></span><span></span><span></span></div>
+          <div class="card-mock-body">
+            <div class="cml" style="width:80%;background:linear-gradient(90deg,#3b82f680,#6366f180)"></div>
+            <div class="cml" style="width:55%"></div>
+            <div class="cmb" style="background:linear-gradient(135deg,#3b82f620,#8b5cf620)"></div>
+            <div class="cmg"><div></div><div></div><div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card-info">
+        <span class="proj-card-num">01</span>
+        <h2 class="proj-card-name">NovaSpark Commerce</h2>
+        <p class="proj-card-cat">E-Commerce · Web Development · 2025</p>
+      </div>
+      <div class="proj-card-line"></div>
+    </article>
+
+    <!-- Card 02 -->
+    <article class="proj-card" data-project="02">
+      <div class="proj-card-bg" style="background:linear-gradient(135deg,#1a0a2e,#0a1525)">
+        <div class="card-mock">
+          <div class="card-mock-bar"><span></span><span></span><span></span></div>
+          <div class="card-mock-body">
+            <div class="cml" style="width:70%;background:linear-gradient(90deg,#8b5cf680,#a78bfa80)"></div>
+            <div class="cmb" style="background:linear-gradient(135deg,#8b5cf620,#6366f120)"></div>
+            <div class="cml" style="width:45%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card-info">
+        <span class="proj-card-num">02</span>
+        <h2 class="proj-card-name">Flux AI Dashboard</h2>
+        <p class="proj-card-cat">SaaS · AI Experience · 2025</p>
+      </div>
+      <div class="proj-card-line"></div>
+    </article>
+
+    <!-- Card 03 -->
+    <article class="proj-card" data-project="03">
+      <div class="proj-card-bg" style="background:linear-gradient(135deg,#050d1a,#1a0a1e)">
+        <div class="card-mock">
+          <div class="card-mock-bar"><span></span><span></span><span></span></div>
+          <div class="card-mock-body">
+            <div class="cml" style="width:90%;background:linear-gradient(90deg,#0ea5e980,#3b82f680)"></div>
+            <div class="cmb" style="background:linear-gradient(135deg,#0ea5e920,#6366f120);height:45px"></div>
+            <div class="cml" style="width:60%"></div>
+            <div class="cml" style="width:40%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card-info">
+        <span class="proj-card-num">03</span>
+        <h2 class="proj-card-name">Zenith Automation</h2>
+        <p class="proj-card-cat">Automation · CRM · 2024</p>
+      </div>
+      <div class="proj-card-line"></div>
+    </article>
+
+    <!-- Card 04 -->
+    <article class="proj-card" data-project="04">
+      <div class="proj-card-bg" style="background:linear-gradient(135deg,#0a0f20,#1e0a2e)">
+        <div class="card-mock">
+          <div class="card-mock-bar"><span></span><span></span><span></span></div>
+          <div class="card-mock-body">
+            <div class="cml" style="width:75%;background:linear-gradient(90deg,#f59e0b80,#ef444480)"></div>
+            <div class="cmg"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card-info">
+        <span class="proj-card-num">04</span>
+        <h2 class="proj-card-name">Luminary Brand Studio</h2>
+        <p class="proj-card-cat">Branding · UI/UX · 2024</p>
+      </div>
+      <div class="proj-card-line"></div>
+    </article>
+
+  </div>
+
+  <!-- Stats -->
+  <div class="proj-stats">
+    <div class="proj-stat">
+      <div class="proj-stat-num">24+</div>
+      <div class="proj-stat-label">Projects Delivered</div>
+    </div>
+    <div class="proj-stat">
+      <div class="proj-stat-num">18+</div>
+      <div class="proj-stat-label">Happy Clients</div>
+    </div>
+    <div class="proj-stat">
+      <div class="proj-stat-num">3x</div>
+      <div class="proj-stat-label">Avg. Conversion Lift</div>
+    </div>
+    <div class="proj-stat">
+      <div class="proj-stat-num">100%</div>
+      <div class="proj-stat-label">On-Time Delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <p class="sec-label">Ready?</p>
+      <h2 class="footer-cta">Let's Build Something<br><em>Modern</em></h2>
+    </div>
+    <div class="footer-links">
+      <div class="fl-group">
+        <span class="fl-title">Contact via WhatsApp</span>
+        <a href="https://wa.me/917249461270" target="_blank" class="fl">+91 7249461270</a>
+        <a href="https://wa.me/918263019478" target="_blank" class="fl">+91 8263019478</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-logo"><span>Movaix Studio</span></div>
+      <p class="footer-copy">© 2026 Movaix Studio.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   ADAPTIVE MORPHING CURSOR TRAILER
+   - Main cursor: morphs to large "VIEW →" circle on cards
+   - Trail: 8 fading dots that follow with increasing delay
+   - Rotation: skews based on movement direction
+   - Speed: scales up on fast movement
+═══════════════════════════════════════════════════════ */
+
+const morphEl  = document.getElementById('morphCursor');
+const mainEl   = document.getElementById('cursorMain');
+
+// Current & target positions
+let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+let tx = cx, ty = cy;
+let vx = 0, vy = 0;          // velocity
+let prevX = cx, prevY = cy;  // for velocity calc
+let isOnProject = false;
+
+// ── Track mouse ──────────────────────────────────────
+document.addEventListener('mousemove', e => {
+  tx = e.clientX;
+  ty = e.clientY;
+});
+
+// ── Trail dots ───────────────────────────────────────
+const TRAIL_COUNT = 8;
+const trail = [];
+
+for (let i = 0; i < TRAIL_COUNT; i++) {
+  const dot = document.createElement('div');
+  dot.className = 'trail-dot';
+  dot.style.opacity = (1 - i / TRAIL_COUNT) * 0.5 + '';
+  dot.style.width  = (6 - i * 0.5) + 'px';
+  dot.style.height = (6 - i * 0.5) + 'px';
+  dot.style.background = i < 3 ? '#000' : 'rgba(0,0,0,0.3)';
+  document.body.appendChild(dot);
+  trail.push({ el: dot, x: cx, y: cy });
+}
+
+// ── Hover detection on project cards ─────────────────
+document.querySelectorAll('.proj-card').forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    isOnProject = true;
+    mainEl.classList.add('on-project');
+    // Change blend mode for this card's bg color
+    const bg = getComputedStyle(card).background;
+    morphEl.style.mixBlendMode = 'difference';
+  });
+  card.addEventListener('mouseleave', () => {
+    isOnProject = false;
+    mainEl.classList.remove('on-project');
+  });
+});
+
+// ── Main animation loop ──────────────────────────────
+let lastTime = 0;
+
+function animate(time) {
+  const dt = time - lastTime || 16;
+  lastTime = time;
+
+  // Velocity
+  vx = tx - prevX;
+  vy = ty - prevY;
+  prevX = tx;
+  prevY = ty;
+
+  const speed = Math.sqrt(vx * vx + vy * vy);
+
+  // Lerp main cursor to mouse — snappier than trail
+  cx += (tx - cx) * 0.12;
+  cy += (ty - cy) * 0.12;
+
+  // Position the main cursor element
+  mainEl.style.left = cx + 'px';
+  mainEl.style.top  = cy + 'px';
+
+  // Scale boost on fast movement (morphing feel)
+  const scaleBoost = isOnProject ? 1 : Math.min(1 + speed * 0.02, 1.5);
+  // Skew/rotate based on horizontal velocity
+  const skewX = isOnProject ? 0 : Math.max(-20, Math.min(20, vx * 1.5));
+  const skewY = isOnProject ? 0 : Math.max(-10, Math.min(10, vy * 0.8));
+
+  mainEl.style.transform = `translate(-50%, -50%) scale(${scaleBoost}) skew(${skewX}deg, ${skewY}deg)`;
+
+  // ── Animate trail dots with staggered lag ──
+  let prevTX = tx, prevTY = ty;
+  trail.forEach((t, i) => {
+    const lag = 0.08 + i * 0.04;           // increasing lag per dot
+    t.x += (prevTX - t.x) * lag;
+    t.y += (prevTY - t.y) * lag;
+    t.el.style.left = t.x + 'px';
+    t.el.style.top  = t.y + 'px';
+
+    // Dots vanish when cursor is on project (clean look)
+    t.el.style.opacity = isOnProject ? '0' : ((1 - i / TRAIL_COUNT) * 0.45) + '';
+
+    // Each dot follows the previous one (chain effect)
+    prevTX = t.x;
+    prevTY = t.y;
+  });
+
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+
+// ── Navbar scroll ─────────────────────────────────────
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () =>
+  navbar.classList.toggle('scrolled', scrollY > 40), { passive: true }
+);
+
+// ── Scroll reveal for stats ───────────────────────────
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.style.opacity = '1';
+    e.target.style.transform = 'translateY(0)';
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.proj-stat, .proj-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity .7s ease, transform .7s ease';
+  io.observe(el);
+});
+</script>
+</body>
+</html>

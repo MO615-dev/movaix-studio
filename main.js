@@ -1,0 +1,229 @@
+/* ════════════════════════════════════════════
+   Movaix Studio — main.js
+   KOTA + Lusion + Fantasy interactions
+════════════════════════════════════════════ */
+
+// ── Blob cursor (disabled on homepage — SplashCursor WebGL handles it) ────────
+const blob = document.getElementById('cursorBlob');
+if (blob) {
+  let bx = window.innerWidth / 2, by = window.innerHeight / 2;
+  let tx = bx, ty = by;
+
+  document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+
+  (function animBlob() {
+    bx += (tx - bx) * 0.085;
+    by += (ty - by) * 0.085;
+    blob.style.left = bx + 'px';
+    blob.style.top  = by + 'px';
+    requestAnimationFrame(animBlob);
+  })();
+
+  document.querySelectorAll('a,button,.svc-card,.proj-item,.plan-card').forEach(el => {
+    el.addEventListener('mouseenter', () => blob.classList.add('hov'));
+    el.addEventListener('mouseleave', () => blob.classList.remove('hov'));
+  });
+}
+
+// ── Canvas cursor glow on hero background ────────────────────────────────────
+const glowCanvas = document.getElementById('glowCanvas');
+let gCtx, gW, gH;
+if (glowCanvas) {
+  gCtx = glowCanvas.getContext('2d');
+  function resizeGlow() {
+    gW = glowCanvas.width  = window.innerWidth;
+    gH = glowCanvas.height = window.innerHeight;
+  }
+  resizeGlow();
+  window.addEventListener('resize', resizeGlow);
+
+  const glowOrbs = [
+    { x: 400, y: 300, tx: 400, ty: 300, r: 480, color: '255,60,172', speed: .04, alpha: .10 },
+    { x: 400, y: 300, tx: 400, ty: 300, r: 340, color: '14,165,233', speed: .07, alpha: .08 },
+    { x: 400, y: 300, tx: 400, ty: 300, r: 220, color: '139,92,255', speed: .11, alpha: .06 },
+  ];
+
+  let mx = gW / 2, my = gH / 2;
+  window.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    glowOrbs[0].tx = mx;       glowOrbs[0].ty = my;
+    glowOrbs[1].tx = mx + 60;  glowOrbs[1].ty = my - 40;
+    glowOrbs[2].tx = mx - 50;  glowOrbs[2].ty = my + 30;
+  });
+
+  (function drawGlow() {
+    gCtx.clearRect(0, 0, gW, gH);
+    glowOrbs.forEach(o => {
+      o.x += (o.tx - o.x) * o.speed;
+      o.y += (o.ty - o.y) * o.speed;
+      const g = gCtx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+      g.addColorStop(0, `rgba(${o.color},${o.alpha})`);
+      g.addColorStop(.5, `rgba(${o.color},${o.alpha * .3})`);
+      g.addColorStop(1, `rgba(${o.color},0)`);
+      gCtx.fillStyle = g;
+      gCtx.beginPath();
+      gCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+      gCtx.fill();
+    });
+    requestAnimationFrame(drawGlow);
+  })();
+}
+
+// ── Magnetic pull on .mag elements ─────────────────────────────────────────
+document.querySelectorAll('.mag').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    const dx = (e.clientX - (r.left + r.width / 2)) * .32;
+    const dy = (e.clientY - (r.top + r.height / 2)) * .32;
+    el.style.transform = `translate(${dx}px,${dy}px)`;
+  });
+  el.addEventListener('mouseleave', () => el.style.transform = '');
+});
+
+// ── Fullscreen menu ─────────────────────────────────────────────────────────
+const menuBtn     = document.getElementById('menuBtn');
+const menuOverlay = document.getElementById('menuOverlay');
+
+if (menuBtn && menuOverlay) {
+  menuBtn.addEventListener('click', () => {
+    const isOpen = menuOverlay.classList.toggle('open');
+    menuBtn.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  document.querySelectorAll('[data-close]').forEach(el =>
+    el.addEventListener('click', () => {
+      menuOverlay.classList.remove('open');
+      menuBtn.classList.remove('open');
+      document.body.style.overflow = '';
+    })
+  );
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    menuOverlay.classList.remove('open');
+    menuBtn.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+}
+
+// ── Navbar scroll ────────────────────────────────────────────────────────────
+const navbar = document.getElementById('navbar');
+if (navbar) {
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', scrollY > 40), { passive: true });
+}
+
+// ── Floating WhatsApp button appears after the hero CTA ──────────────────────
+const waFloat = document.getElementById('waFloat');
+if (waFloat) {
+  const toggleWaFloat = () => {
+    waFloat.classList.toggle('visible', window.scrollY > window.innerHeight * 0.55);
+  };
+  toggleWaFloat();
+  window.addEventListener('scroll', toggleWaFloat, { passive: true });
+}
+
+// ── Scroll reveal ────────────────────────────────────────────────────────────
+const revealTargets = [
+  '.svc-card', '.proj-item', '.plan-card',
+  '.about-p', '.sec-label', '.sec-title',
+  '.footer-cta', '.footer-top .cta-pill'
+];
+document.querySelectorAll(revealTargets.join(',')).forEach(el => el.classList.add('reveal'));
+
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (!e.isIntersecting) return;
+    setTimeout(() => e.target.classList.add('visible'), i * 85);
+    revealIO.unobserve(e.target);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+
+// ── Project card reveal mask ──────────────────────────────────────────────────
+const projIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    setTimeout(() => e.target.classList.add('visible'), 100);
+    projIO.unobserve(e.target);
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.proj-item').forEach(c => projIO.observe(c));
+
+// ── Parallax hero heading on scroll ────────────────────────────────────────
+const heroH1 = document.querySelector('.hero-h1');
+window.addEventListener('scroll', () => {
+  if (!heroH1) return;
+  const y = scrollY;
+  heroH1.style.transform = `translateY(${y * 0.18}px)`;
+  heroH1.style.opacity = Math.max(0, 1 - y / 600);
+}, { passive: true });
+
+// ── Ticker: pause on hover ────────────────────────────────────────────────
+const ticker = document.querySelector('.ticker');
+if (ticker) {
+  ticker.addEventListener('mouseenter', () => ticker.style.animationPlayState = 'paused');
+  ticker.addEventListener('mouseleave', () => ticker.style.animationPlayState = 'running');
+}
+
+// ── Plan Selection & Form Scrolling ──────────────────────────────────────────
+const planBtns = document.querySelectorAll('.plan-btn');
+const waPlanSelect = document.getElementById('waPlan');
+const contactSec   = document.getElementById('contact');
+
+planBtns.forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const planName = btn.getAttribute('data-plan');
+    if (waPlanSelect && planName) waPlanSelect.value = planName;
+    if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ── Form Submission — sends to mohanmahajan0903@gmail.com via email ────────────
+const ENQUIRY_EMAIL = 'mohanmahajan0903@gmail.com';
+
+const waForm      = document.getElementById('waForm');
+const formSuccess = document.getElementById('formSuccess');
+const submitBtn   = document.getElementById('submitBtn');
+
+if (waForm) {
+  waForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name    = document.getElementById('waName')?.value.trim();
+    const email   = document.getElementById('waEmail')?.value.trim();
+    const plan    = document.getElementById('waPlan')?.value;
+    const details = document.getElementById('waDetails')?.value.trim();
+
+    if (!name || !plan || !details) {
+      alert('Please fill in all fields.');
+      return;
+    }
+
+    // Build the email subject and body
+    const subject = encodeURIComponent(`New Enquiry from ${name} — ${plan} Plan`);
+    const body    = encodeURIComponent(
+`Name / Company: ${name}
+Contact: ${email || 'Not provided'}
+Plan Interested: ${plan}
+
+Project Details:
+${details}
+
+—
+Sent from Movaix Studio website`
+    );
+
+    // Open email client with all fields pre-filled
+    window.location.href = `mailto:${ENQUIRY_EMAIL}?subject=${subject}&body=${body}`;
+
+    // Show success state after a short delay
+    setTimeout(showSuccess, 600);
+  });
+}
+
+function showSuccess() {
+  if (!waForm || !formSuccess) return;
+  waForm.style.display      = 'none';
+  formSuccess.style.display = 'block';
+  formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}

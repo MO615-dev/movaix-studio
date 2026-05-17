@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Movaix Studio — Built Beyond Ordinary</title>
+  <meta name="description" content="Movaix Studio creates modern websites, automation systems, and digital experiences crafted for ambitious brands."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body style="cursor:none">
+
+
+<!-- Fullscreen Menu Overlay (Fantasy-style) -->
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-bg"></div>
+  <nav class="menu-nav">
+    <ul class="menu-list">
+      <li class="menu-item" style="--i:0"><a href="index.html" class="menu-link" data-close>Home</a></li>
+      <li class="menu-item" style="--i:1"><a href="projects.html" class="menu-link" data-close>Projects</a></li>
+      <li class="menu-item" style="--i:2"><a href="services.html" class="menu-link" data-close>Services</a></li>
+      <li class="menu-item" style="--i:3"><a href="about.html" class="menu-link" data-close>About</a></li>
+    </ul>
+    <div class="menu-foot">
+      <span>movaix.studio</span>
+      <div class="menu-socials">
+        <a href="#contact" data-close>Start a Project</a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- Navbar -->
+<header class="navbar" id="navbar">
+  <div class="nav-logo">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+      <defs>
+        <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#6EA8FF"/>
+          <stop offset="100%" stop-color="#8B5CFF"/>
+        </linearGradient>
+      </defs>
+      <path d="M4 8L16 4L28 8V16C28 22.627 22.627 28 16 28C9.373 28 4 22.627 4 16V8Z" fill="url(#lg1)" opacity=".2"/>
+      <path d="M10 14L14 10L18 14L22 10" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 19L16 13L22 19" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Movaix Studio</span>
+  </div>
+  <button class="menu-btn" id="menuBtn">
+    <span class="menu-btn-label">Menu</span>
+    <div class="menu-btn-icon">
+      <span></span><span></span>
+    </div>
+  </button>
+</header>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- HERO — KOTA exact replica                          -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <canvas id="glowCanvas"></canvas>
+  <!-- Animated mesh blobs -->
+  <div class="mesh">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+  </div>
+
+  <div class="hero-body">
+    <p class="hero-eyebrow"><span class="dot"></span>Digital Experiences · Automation · Websites</p>
+
+    <!--
+      KOTA layout:
+      Line 1: BUILT
+      Line 2: BEYOND
+      Line 3: ORDINARY — but the O contains a video playing inside it
+
+      VIDEO MASK TECHNIQUE:
+      - .o-word wraps the entire word "ORDINARY" with isolation:isolate
+      - A white ::before layer fills the box
+      - The video plays full-size in .o-vid-bg
+      - The text uses mix-blend-mode:multiply
+        → black areas (letter shapes) = opaque = video shows through
+        → white areas (gaps between letters) = transparent = hides video
+      This makes the video appear ONLY inside the letter shapes.
+    -->
+    <h1 class="hero-h1">
+      <span class="hw">Built</span>
+      <span class="hw">Beyond</span>
+      <span class="hw">
+        <span class="o-word">
+          <span class="o-char">O
+            <span class="o-char-vid">
+              <video autoplay muted loop playsinline>
+                <source src="o-video.mp4.mp4" type="video/mp4"/>
+              </video>
+            </span>
+          </span><span class="o-rest">rdinary</span>
+        </span>
+      </span>
+    </h1>
+
+    <div class="hero-foot">
+      <p class="hero-sub">Movaix Studio creates modern websites, automation systems, and digital experiences for brands who <strong>refuse to be ordinary.</strong></p>
+      <a href="#contact" class="cta-pill mag">Start a Project <span class="arrow">↗</span></a>
+    </div>
+  </div>
+
+  <!-- Bottom tag strip -->
+  <div class="hero-strip">
+    <span>Websites</span><span class="sep">·</span>
+    <span>Automation</span><span class="sep">·</span>
+    <span>AI Experiences</span><span class="sep">·</span>
+    <span>UI/UX Design</span><span class="sep">·</span>
+    <span>Built Beyond Ordinary</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- MARQUEE TICKER (Lusion-style)                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Website Development</span><span class="tick-dot">✦</span>
+    <span>Automation Systems</span><span class="tick-dot">✦</span>
+    <span>AI Experiences</span><span class="tick-dot">✦</span>
+    <span>UI/UX Design</span><span class="tick-dot">✦</span>
+    <span>Website Development</span><span class="tick-dot">✦</span>
+    <span>Automation Systems</span><span class="tick-dot">✦</span>
+    <span>AI Experiences</span><span class="tick-dot">✦</span>
+    <span>UI/UX Design</span><span class="tick-dot">✦</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SERVICES — KOTA style                               -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="services" id="services">
+  <div class="sec-head">
+    <p class="sec-label">Our Capabilities</p>
+    <h2 class="sec-title">We craft digital experiences that <em>perform</em>.</h2>
+  </div>
+
+  <div class="svc-grid">
+    <div class="svc-card mag reveal">
+      <span class="svc-n">01</span>
+      <h3 class="svc-title">Website Development</h3>
+      <p class="svc-desc">Bespoke digital architectures that perform as beautifully as they look. Every pixel purposeful.</p>
+      <span class="svc-arrow">↗</span>
+    </div>
+    <div class="svc-card mag reveal">
+      <span class="svc-n">02</span>
+      <h3 class="svc-title">Automation Systems</h3>
+      <p class="svc-desc">Intelligent workflows that eliminate friction and scale your operations effortlessly.</p>
+      <span class="svc-arrow">↗</span>
+    </div>
+    <div class="svc-card mag reveal">
+      <span class="svc-n">03</span>
+      <h3 class="svc-title">AI Experiences</h3>
+      <p class="svc-desc">Next-gen interactions powered by AI — chatbots, smart recommendations, adaptive interfaces.</p>
+      <span class="svc-arrow">↗</span>
+    </div>
+    <div class="svc-card mag reveal">
+      <span class="svc-n">04</span>
+      <h3 class="svc-title">UI/UX Design</h3>
+      <p class="svc-desc">Design systems and interfaces that delight users and convert browsers into loyal customers.</p>
+      <span class="svc-arrow">↗</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PROJECTS — KOTA grid                                -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="projects" id="projects">
+  <div class="sec-head">
+    <p class="sec-label">Our Portfolio</p>
+    <h2 class="sec-title">Selected <em>Works</em></h2>
+  </div>
+
+  <div class="proj-list">
+    <a href="projects.html" class="proj-item reveal">
+      <div class="proj-img-wrap">
+        <div class="proj-img">
+          <div class="proj-mockup">
+            <div class="pm-bar"></div>
+            <div class="pm-body"></div>
+          </div>
+        </div>
+        <div class="proj-mask"></div>
+      </div>
+      <div class="proj-meta">
+        <h3 class="proj-name">NovaSpark Commerce</h3>
+        <p class="proj-cat">E-Commerce · Web Development · 2025</p>
+      </div>
+    </a>
+
+    <a href="projects.html" class="proj-item reveal">
+      <div class="proj-img-wrap">
+        <div class="proj-img">
+          <div class="proj-mockup">
+            <div class="pm-bar"></div>
+            <div class="pm-body"></div>
+          </div>
+        </div>
+        <div class="proj-mask"></div>
+      </div>
+      <div class="proj-meta">
+        <h3 class="proj-name">Flux AI Dashboard</h3>
+        <p class="proj-cat">SaaS · AI Experience · 2025</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PLANS — KOTA style                                  -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="plans" id="plans">
+  <div class="sec-head">
+    <p class="sec-label">Engagement Models</p>
+    <h2 class="sec-title">Transparent <em>Pricing</em></h2>
+  </div>
+
+  <div class="plans-grid">
+    <div class="plan-card">
+      <h3 class="plan-name">Starter</h3>
+      <p class="plan-tag">Your digital foundation</p>
+      <ul class="plan-feats">
+        <li><span>✦</span>Homepage website</li>
+        <li><span>✦</span>Smooth animations</li>
+        <li><span>✦</span>Responsive design</li>
+      </ul>
+      <button class="plan-btn mag" data-plan="Starter">Get Started</button>
+    </div>
+    <div class="plan-card featured">
+      <h3 class="plan-name">Interactive</h3>
+      <p class="plan-hot">Most Popular</p>
+      <p class="plan-tag">Elevated by interaction</p>
+      <ul class="plan-feats">
+        <li><span>✦</span>Cursor effects</li>
+        <li><span>✦</span>Interactive transitions</li>
+        <li><span>✦</span>Premium hover animations</li>
+      </ul>
+      <button class="plan-btn mag" data-plan="Interactive">Get Started</button>
+    </div>
+    <div class="plan-card">
+      <h3 class="plan-name">Intelligent</h3>
+      <p class="plan-tag">Powered by intelligence</p>
+      <ul class="plan-feats">
+        <li><span>✦</span>AI chatbot integration</li>
+        <li><span>✦</span>Smart interactions</li>
+        <li><span>✦</span>Advanced animations</li>
+      </ul>
+      <button class="plan-btn mag" data-plan="Intelligent">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- ABOUT — Lusion editorial minimalism                 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-l">
+      <p class="sec-label">Studio</p>
+      <h2 class="sec-title">We build for<br>those who refuse<br>to <em>be ordinary</em></h2>
+    </div>
+    <div class="about-r">
+      <p class="about-p">Movaix Studio is a digital product studio obsessed with craft, motion, and meaning.</p>
+      <p class="about-p">We work with founders, startups, and ambitious brands to build digital experiences that make people stop scrolling.</p>
+      <a href="about.html" class="link-arrow">Read our story ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- VIDEO REEL — muted showreel before contact form    -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="video-reel">
+  <video autoplay muted loop playsinline>
+    <source src="reel.mp4.mp4" type="video/mp4"/>
+  </video>
+  <div class="video-reel-caption">
+    <p class="video-reel-slogan">We don't just build websites.<br>We build <em>experiences that convert.</em></p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CONTACT FORM — submits to email                    -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-head">
+      <p class="sec-label">Start a Project</p>
+      <h2 class="sec-title">Tell us about<br>your vision</h2>
+    </div>
+
+    <!-- Form (hidden after submit) -->
+    <form class="contact-form" id="waForm">
+      <div class="form-group">
+        <label for="waName">Your Name / Company</label>
+        <input type="text" id="waName" placeholder="John Doe" required>
+      </div>
+
+      <div class="form-group">
+        <label for="waEmail">Your Email / Phone</label>
+        <input type="text" id="waEmail" placeholder="you@email.com or +91 XXXXXXXX" required>
+      </div>
+
+      <div class="form-group">
+        <label for="waPlan">Which Plan are you interested in?</label>
+        <div class="custom-select-wrap">
+          <select id="waPlan" required>
+            <option value="" disabled selected>Select a plan...</option>
+            <option value="Starter">Starter Plan</option>
+            <option value="Interactive">Interactive Plan</option>
+            <option value="Intelligent">Intelligent Plan</option>
+            <option value="Custom Project">Custom Project</option>
+          </select>
+          <div class="select-arrow">▼</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="waDetails">Project Details</label>
+        <textarea id="waDetails" rows="4" placeholder="Briefly describe what you're looking to build..." required></textarea>
+      </div>
+      
+      <button type="submit" class="submit-btn mag" id="submitBtn">
+        Send Enquiry <span class="arrow">→</span>
+      </button>
+    </form>
+
+    <!-- Success state — shown after form is submitted -->
+    <div class="form-success" id="formSuccess" style="display:none">
+      <div class="form-success-icon">✓</div>
+      <h3>Message Sent!</h3>
+      <p>We'll get back to you within 24 hours.<br>Your email client should have opened with your message.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Floating "Let's Talk" button — WhatsApp ── -->
+<a href="https://wa.me/917249461270?text=Hi%20Movaix%20Studio!%20I%27d%20like%20to%20talk%20about%20a%20project."
+   target="_blank"
+   class="wa-float"
+   id="waFloat"
+   title="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="16" cy="16" r="16" fill="#25D366"/>
+    <path d="M22.5 9.5C20.8 7.8 18.5 6.9 16 6.9C10.9 6.9 6.8 11 6.8 16.1C6.8 17.8 7.3 19.4 8.1 20.8L6.7 25.3L11.3 23.9C12.7 24.7 14.3 25.1 16 25.1C21.1 25.1 25.2 21 25.2 15.9C25.2 13.4 24.2 11.1 22.5 9.5ZM16 23.6C14.5 23.6 13 23.2 11.8 22.5L11.5 22.3L8.7 23.1L9.5 20.4L9.3 20.1C8.5 18.8 8.1 17.3 8.1 15.9C8.1 11.6 11.7 8.1 16 8.1C18.1 8.1 20 8.9 21.5 10.3C22.9 11.8 23.8 13.7 23.8 15.9C23.9 20.3 20.3 23.6 16 23.6ZM20.3 18C20.1 17.9 19 17.4 18.8 17.3C18.6 17.2 18.5 17.2 18.4 17.4C18.3 17.6 17.9 18.1 17.8 18.2C17.7 18.3 17.6 18.4 17.4 18.3C17.2 18.2 16.5 17.9 15.7 17.2C15.1 16.7 14.7 16 14.6 15.8C14.5 15.6 14.6 15.5 14.7 15.4C14.8 15.3 14.9 15.2 15 15.1C15.1 15 15.1 14.9 15.2 14.8C15.3 14.7 15.2 14.6 15.2 14.5C15.1 14.4 14.7 13.3 14.6 12.9C14.4 12.5 14.3 12.6 14.2 12.6H13.9C13.7 12.6 13.5 12.7 13.4 12.9C13.2 13.1 12.7 13.6 12.7 14.7C12.7 15.8 13.4 16.8 13.5 17C13.6 17.1 14.7 18.8 16.4 19.7C16.8 19.9 17.1 20 17.4 20.1C17.8 20.2 18.2 20.2 18.5 20.1C18.9 20 19.7 19.6 19.9 19.1C20.1 18.6 20.1 18.2 20 18.1C20 18.1 20.2 18.1 20.3 18Z" fill="white"/>
+  </svg>
+  <span>Let's Talk</span>
+</a>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- FOOTER — KOTA calm cinematic footer       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-mesh">
+    <div class="blob fb1"></div><div class="blob fb2"></div>
+  </div>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <p class="sec-label">Ready?</p>
+      <h2 class="footer-cta">Let's Build Something<br><em>Modern</em></h2>
+    </div>
+
+    <div class="footer-links">
+      <div class="fl-group">
+        <span class="fl-title">Contact via WhatsApp</span>
+        <a href="https://wa.me/917249461270" target="_blank" class="fl">+91 7249461270</a>
+        <a href="https://wa.me/918263019478" target="_blank" class="fl">+91 8263019478</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-logo">
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+          <defs><linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6EA8FF"/><stop offset="100%" stop-color="#8B5CFF"/></linearGradient></defs>
+          <path d="M4 8L16 4L28 8V16C28 22.627 22.627 28 16 28C9.373 28 4 22.627 4 16V8Z" fill="url(#lg2)" opacity=".2"/>
+          <path d="M10 14L14 10L18 14L22 10" stroke="url(#lg2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 19L16 13L22 19" stroke="url(#lg2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Movaix Studio</span>
+      </div>
+      <p class="footer-copy">© 2026 Movaix Studio. Built Beyond Ordinary.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="splash-cursor.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

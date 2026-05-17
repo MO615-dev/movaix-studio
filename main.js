@@ -178,15 +178,22 @@ planBtns.forEach(btn => {
   });
 });
 
-// ── Form Submission — sends to mohanmahajan0903@gmail.com via email ────────────
-const ENQUIRY_EMAIL = 'mohanmahajan0903@gmail.com';
+// ── Form Submission via Formspree (Silent background email) ───────────────
+//
+//  HOW TO CONNECT YOUR EMAIL:
+//  1. Go to https://formspree.io/register and sign up (Free)
+//  2. Click "+ New Form" and name it "Movaix Enquiries"
+//  3. It will give you a link like: https://formspree.io/f/xpwzgkqr
+//  4. Copy the characters at the end (e.g., xpwzgkqr) and paste them below:
+//
+const FORMSPREE_ID = 'xaqkwlbo';   // <--- PASTE YOUR ID HERE
 
 const waForm      = document.getElementById('waForm');
 const formSuccess = document.getElementById('formSuccess');
 const submitBtn   = document.getElementById('submitBtn');
 
 if (waForm) {
-  waForm.addEventListener('submit', (e) => {
+  waForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const name    = document.getElementById('waName')?.value.trim();
@@ -199,31 +206,42 @@ if (waForm) {
       return;
     }
 
-    // Build the email subject and body
-    const subject = encodeURIComponent(`New Enquiry from ${name} — ${plan} Plan`);
-    const body    = encodeURIComponent(
-`Name / Company: ${name}
-Contact: ${email || 'Not provided'}
-Plan Interested: ${plan}
+    // Show loading state
+    submitBtn.classList.add('loading');
+    submitBtn.textContent = 'Sending...';
 
-Project Details:
-${details}
+    if (FORMSPREE_ID === 'YOUR_FORM_ID_HERE') {
+      alert("Developer note: You need to put your Formspree ID in main.js to receive emails!");
+      submitBtn.classList.remove('loading');
+      submitBtn.innerHTML = 'Send Enquiry <span class="arrow">→</span>';
+      return;
+    }
 
-—
-Sent from Movaix Studio website`
-    );
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method : 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body   : JSON.stringify({
+          Name: name,
+          Contact: email || 'Not provided',
+          Plan: plan,
+          Details: details,
+          _subject: `New Movaix Enquiry from ${name}`,
+        }),
+      });
 
-    // Open email client with all fields pre-filled
-    window.location.href = `mailto:${ENQUIRY_EMAIL}?subject=${subject}&body=${body}`;
-
-    // Show success state after a short delay
-    setTimeout(showSuccess, 600);
+      if (res.ok) {
+        if (!waForm || !formSuccess) return;
+        waForm.style.display      = 'none';
+        formSuccess.style.display = 'block';
+        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        throw new Error('Server error');
+      }
+    } catch (err) {
+      submitBtn.classList.remove('loading');
+      submitBtn.innerHTML = 'Send Enquiry <span class="arrow">→</span>';
+      alert('Something went wrong. Please try again or use the WhatsApp button.');
+    }
   });
-}
-
-function showSuccess() {
-  if (!waForm || !formSuccess) return;
-  waForm.style.display      = 'none';
-  formSuccess.style.display = 'block';
-  formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }

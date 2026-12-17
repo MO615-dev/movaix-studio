@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://movaaixstudio.onrender.com/sitemap.xml
+Sitemap: https://mo615-dev.github.io/movaix-studio/sitemap.xml

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://movaaixstudio.onrender.com/sitemap.xml

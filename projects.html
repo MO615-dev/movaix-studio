@@ -4,6 +4,19 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Projects — Movaix Studio</title>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Movaix Studio"/>
+  <meta property="og:title" content="Projects — Movaix Studio"/>
+  <meta property="og:url" content="https://mo615-dev.github.io/movaix-studio/projects.html"/>
+  <meta property="og:description" content="Explore Royal Palace, Lusion and Air Drawing in the Movaix Studio portfolio. #MovaixStudio #WebDesign #Automation"/>
+  <meta property="og:image" content="https://mo615-dev.github.io/movaix-studio/work/share.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Movaix Studio — Websites and business automation"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Projects — Movaix Studio"/>
+  <meta name="twitter:description" content="Explore Royal Palace, Lusion and Air Drawing in the Movaix Studio portfolio."/>
+  <meta name="twitter:image" content="https://mo615-dev.github.io/movaix-studio/work/share.jpg"/>
   <meta name="description" content="Selected works by Movaix Studio — premium websites, AI experiences, and automation systems."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -177,39 +190,18 @@
       aspect-ratio: 21/8;
     }
 
-    /* ── Mockup visuals inside cards ── */
-    .card-mock {
-      width: 72%;
-      max-width: 380px;
-      background: rgba(255,255,255,.07);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 30px 80px rgba(0,0,0,.5);
-      border: 1px solid rgba(255,255,255,.08);
-    }
-    .card-mock-bar {
-      height: 28px;
-      background: rgba(255,255,255,.06);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0 12px;
-    }
-    .card-mock-bar span {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.2);
-    }
-    .card-mock-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .cml { height: 8px; border-radius: 4px; background: rgba(255,255,255,.1); }
-    .cmb { height: 60px; border-radius: 8px; }
-    .cmg { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
-    .cmg div { height: 36px; border-radius: 6px; background: rgba(255,255,255,.07); }
+    .proj-card { width:100%; border:0; text-align:left; scroll-margin-top:100px; }
+    .proj-card-bg { width:100%; height:100%; object-fit:cover; }
+    .proj-card::after { background:linear-gradient(transparent 36%,rgba(0,0,0,.95)); }
+    .proj-card-name { display:block; }
+    .proj-card-cat, .proj-card-num { color:#eee; }
+    #preview { margin:auto; width:min(92vw,960px); max-height:90dvh; border:0; border-radius:16px; background:#111; color:white; cursor:auto; }
+    #preview::backdrop { background:#000b; }
+    #preview img { display:block; width:100%; max-height:62vh; object-fit:contain; }
+    #preview button { position:absolute; right:12px; top:12px; border:none; border-radius:50%; width:42px; height:42px; font-size:26px; cursor:pointer; background:white; color:black; }
+    #preview h2 { margin:20px 24px 8px; }
+    #preview p { margin:0 24px 24px; line-height:1.5; }
+    body:has(#preview[open]) { overflow:hidden; }
 
     /* ── Stats row below grid ── */
     .proj-stats {
@@ -244,6 +236,10 @@
       .proj-grid { grid-template-columns: 1fr; gap: 2px; }
       .proj-card.featured { grid-column: span 1; aspect-ratio: 4/3; }
       .proj-stats { grid-template-columns: repeat(2,1fr); }
+      .proj-stat { padding:24px 8px; min-width:0; }
+      .proj-stat-num { font-size:min(7vw, 2.5rem); }
+      .footer-cta { font-size:6vw; }
+      .proj-card-info { padding:20px; transform:none; }
       .page-hero { padding: 140px 24px 60px; }
       .projects-page { padding: 40px 24px 100px; }
     }
@@ -284,88 +280,55 @@
 <section class="projects-page">
   <div class="proj-grid">
 
-    <!-- Card 01 — Featured wide -->
-    <article class="proj-card featured" data-project="01">
-      <div class="proj-card-bg" style="background:linear-gradient(135deg,#0d1a3a 0%,#1a0528 50%,#0a1a3a 100%)">
-        <div class="card-mock">
-          <div class="card-mock-bar"><span></span><span></span><span></span></div>
-          <div class="card-mock-body">
-            <div class="cml" style="width:80%;background:linear-gradient(90deg,#3b82f680,#6366f180)"></div>
-            <div class="cml" style="width:55%"></div>
-            <div class="cmb" style="background:linear-gradient(135deg,#3b82f620,#8b5cf620)"></div>
-            <div class="cmg"><div></div><div></div><div></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="proj-card-info">
+    <button type="button" id="royal" class="proj-card featured" aria-haspopup="dialog">
+      <img class="proj-card-bg" src="work/royal.webp" alt="">
+      <span class="proj-card-info">
         <span class="proj-card-num">01</span>
-        <h2 class="proj-card-name">NovaSpark Commerce</h2>
-        <p class="proj-card-cat">E-Commerce · Web Development · 2025</p>
-      </div>
-      <div class="proj-card-line"></div>
-    </article>
-
-    <!-- Card 02 -->
-    <article class="proj-card" data-project="02">
-      <div class="proj-card-bg" style="background:linear-gradient(135deg,#1a0a2e,#0a1525)">
-        <div class="card-mock">
-          <div class="card-mock-bar"><span></span><span></span><span></span></div>
-          <div class="card-mock-body">
-            <div class="cml" style="width:70%;background:linear-gradient(90deg,#8b5cf680,#a78bfa80)"></div>
-            <div class="cmb" style="background:linear-gradient(135deg,#8b5cf620,#6366f120)"></div>
-            <div class="cml" style="width:45%"></div>
-          </div>
-        </div>
-      </div>
-      <div class="proj-card-info">
+        <span class="proj-card-name">Royal Palace</span>
+        <span class="proj-card-cat">Hotel website ↗</span>
+      </span>
+      <span hidden class="work-description">Guests can explore suites, compare room features and browse dining and spa options before making a booking enquiry.</span>
+      <span class="proj-card-line"></span>
+    </button>
+    <button type="button" id="lusion" class="proj-card" aria-haspopup="dialog">
+      <img class="proj-card-bg" src="work/lusion.webp" alt="">
+      <span class="proj-card-info">
         <span class="proj-card-num">02</span>
-        <h2 class="proj-card-name">Flux AI Dashboard</h2>
-        <p class="proj-card-cat">SaaS · AI Experience · 2025</p>
-      </div>
-      <div class="proj-card-line"></div>
-    </article>
-
-    <!-- Card 03 -->
-    <article class="proj-card" data-project="03">
-      <div class="proj-card-bg" style="background:linear-gradient(135deg,#050d1a,#1a0a1e)">
-        <div class="card-mock">
-          <div class="card-mock-bar"><span></span><span></span><span></span></div>
-          <div class="card-mock-body">
-            <div class="cml" style="width:90%;background:linear-gradient(90deg,#0ea5e980,#3b82f680)"></div>
-            <div class="cmb" style="background:linear-gradient(135deg,#0ea5e920,#6366f120);height:45px"></div>
-            <div class="cml" style="width:60%"></div>
-            <div class="cml" style="width:40%"></div>
-          </div>
-        </div>
-      </div>
-      <div class="proj-card-info">
+        <span class="proj-card-name">Lusion</span>
+        <span class="proj-card-cat">Independent WebGL design study ↗</span>
+      </span>
+      <span hidden class="work-description">An independent recreation of the Lusion studio page exploring how animated particles and oversized typography respond to scrolling.</span>
+      <span class="proj-card-line"></span>
+    </button>
+    <button type="button" id="drawing" class="proj-card" aria-haspopup="dialog">
+      <img class="proj-card-bg" src="work/drawing.webp" alt="">
+      <span class="proj-card-info">
         <span class="proj-card-num">03</span>
-        <h2 class="proj-card-name">Zenith Automation</h2>
-        <p class="proj-card-cat">Automation · CRM · 2024</p>
-      </div>
-      <div class="proj-card-line"></div>
-    </article>
-
-    <!-- Card 04 -->
-    <article class="proj-card" data-project="04">
-      <div class="proj-card-bg" style="background:linear-gradient(135deg,#0a0f20,#1e0a2e)">
-        <div class="card-mock">
-          <div class="card-mock-bar"><span></span><span></span><span></span></div>
-          <div class="card-mock-body">
-            <div class="cml" style="width:75%;background:linear-gradient(90deg,#f59e0b80,#ef444480)"></div>
-            <div class="cmg"><div></div><div></div><div></div><div></div><div></div><div></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="proj-card-info">
-        <span class="proj-card-num">04</span>
-        <h2 class="proj-card-name">Luminary Brand Studio</h2>
-        <p class="proj-card-cat">Branding · UI/UX · 2024</p>
-      </div>
-      <div class="proj-card-line"></div>
-    </article>
-
+        <span class="proj-card-name">Air Drawing</span>
+        <span class="proj-card-cat">Interactive web app ↗</span>
+      </span>
+      <span hidden class="work-description">A webcam tracks hand gestures so users can draw on a digital canvas without a mouse. We built versions for the browser and desktop.</span>
+      <span class="proj-card-line"></span>
+    </button>
   </div>
+
+  <dialog id="preview" aria-labelledby="preview-title">
+    <form method="dialog"><button aria-label="Close preview">×</button></form>
+    <img alt="">
+    <h2 id="preview-title"></h2>
+    <p></p>
+  </dialog>
+  <script>
+    const preview = document.getElementById('preview');
+    document.querySelectorAll('.proj-card').forEach(card => {
+      card.addEventListener('click', () => {
+        preview.querySelector('img').src = card.querySelector('img').src;
+        preview.querySelector('h2').textContent = card.querySelector('.proj-card-name').textContent;
+        preview.querySelector('p').textContent = card.querySelector('.work-description').textContent;
+        preview.showModal();
+      });
+    });
+  </script>
 
   <!-- Stats -->
   <div class="proj-stats">

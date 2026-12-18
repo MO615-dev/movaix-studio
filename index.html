@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="referrer" content="strict-origin-when-cross-origin"/>
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'; connect-src 'self' https://formspree.io"/>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Movaix Studio | Web Design, Development and Automation</title>
@@ -134,7 +136,7 @@
           <span class="o-char">O
             <span class="o-char-vid">
               <video autoplay muted loop playsinline>
-                <source src="o-video.mp4.mp4" type="video/mp4"/>
+                <source src="hero.mp4" type="video/mp4"/>
               </video>
             </span>
           </span><span class="o-rest">rdinary</span>
@@ -310,7 +312,7 @@
 <!-- VIDEO REEL — muted showreel before contact form    -->
 <!-- ═══════════════════════════════════════════════════ -->
 <div class="video-reel">
-  <video autoplay muted loop playsinline>
+  <video muted loop playsinline preload="none">
     <source src="reel.mp4.mp4" type="video/mp4"/>
   </video>
   <div class="video-reel-caption">
@@ -375,7 +377,7 @@
 
 <!-- ── Floating "Let's Talk" button — WhatsApp ── -->
 <a href="https://wa.me/917249461270?text=Hi%20Movaix%20Studio!%20I%27d%20like%20to%20talk%20about%20a%20project."
-   target="_blank"
+   target="_blank" rel="noopener noreferrer"
    class="wa-float"
    id="waFloat"
    title="Chat on WhatsApp">
@@ -402,8 +404,8 @@
     <div class="footer-links">
       <div class="fl-group">
         <span class="fl-title">Contact via WhatsApp</span>
-        <a href="https://wa.me/917249461270" target="_blank" class="fl">+91 7249461270</a>
-        <a href="https://wa.me/918263019478" target="_blank" class="fl">+91 8263019478</a>
+        <a href="https://wa.me/917249461270" target="_blank" rel="noopener noreferrer" class="fl">+91 7249461270</a>
+        <a href="https://wa.me/918263019478" target="_blank" rel="noopener noreferrer" class="fl">+91 8263019478</a>
       </div>
     </div>
 

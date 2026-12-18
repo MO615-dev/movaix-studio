@@ -196,12 +196,13 @@ if (waForm) {
   waForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
+    if (submitBtn.disabled) return;
     const name    = document.getElementById('waName')?.value.trim();
     const email   = document.getElementById('waEmail')?.value.trim();
     const plan    = document.getElementById('waPlan')?.value;
     const details = document.getElementById('waDetails')?.value.trim();
 
-    if (!name || !plan || !details) {
+    if (!name || !email || !plan || !details) {
       alert('Please fill in all fields.');
       return;
     }
@@ -210,16 +211,14 @@ if (waForm) {
     submitBtn.classList.add('loading');
     submitBtn.textContent = 'Sending...';
 
-    if (FORMSPREE_ID === 'YOUR_FORM_ID_HERE') {
-      alert("Developer note: You need to put your Formspree ID in main.js to receive emails!");
-      submitBtn.classList.remove('loading');
-      submitBtn.innerHTML = 'Send Enquiry <span class="arrow">→</span>';
-      return;
-    }
-
+    submitBtn.disabled = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
       const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method : 'POST',
+        signal: controller.signal,
+        credentials: 'omit',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body   : JSON.stringify({
           Name: name,
@@ -239,9 +238,21 @@ if (waForm) {
         throw new Error('Server error');
       }
     } catch (err) {
+      submitBtn.disabled = false;
       submitBtn.classList.remove('loading');
       submitBtn.innerHTML = 'Send Enquiry <span class="arrow">→</span>';
       alert('Something went wrong. Please try again or use the WhatsApp button.');
+    } finally {
+      clearTimeout(timeout);
     }
   });
 }
+
+// Keep the showreel off the initial network path and pause offscreen videos.
+const videoObserver = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting) target.play().catch(() => { target.controls = true; });
+    else target.pause();
+  }
+}, { rootMargin: '200px 0px' });
+document.querySelectorAll('video').forEach(video => videoObserver.observe(video));

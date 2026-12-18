@@ -4,9 +4,9 @@
 
 ## Website
 
-- [Home](https://mo615-dev.github.io/movaix-studio/): Movaix Studio designs websites, builds interactive web apps and automates business workflows. Explore our work or start a project.
-- [About](https://mo615-dev.github.io/movaix-studio/about.html): Meet Movaix Studio and learn how we approach web design, development and automation.
-- [Services](https://mo615-dev.github.io/movaix-studio/services.html): Explore website design, development and business automation services from Movaix Studio.
-- [Projects](https://mo615-dev.github.io/movaix-studio/projects.html): Explore Royal Palace, our Lusion design study and the Air Drawing app.
-- [Blog](https://mo615-dev.github.io/movaix-studio/blog.html): Design notes from Movaix Studio on presenting rooms and guiding guests through a hotel website.
-- [Project enquiries](https://mo615-dev.github.io/movaix-studio/#contact): Contact the studio about a project.
+- [Home](https://movaaixstudio.onrender.com/): Movaix Studio designs websites, builds interactive web apps and automates business workflows. Explore our work or start a project.
+- [About](https://movaaixstudio.onrender.com/about.html): Meet Movaix Studio and learn how we approach web design, development and automation.
+- [Services](https://movaaixstudio.onrender.com/services.html): Explore website design, development and business automation services from Movaix Studio.
+- [Projects](https://movaaixstudio.onrender.com/projects.html): Explore Royal Palace, our Lusion design study and the Air Drawing app.
+- [Blog](https://movaaixstudio.onrender.com/blog.html): Design notes from Movaix Studio on presenting rooms and guiding guests through a hotel website.
+- [Project enquiries](https://movaaixstudio.onrender.com/#contact): Contact the studio about a project.

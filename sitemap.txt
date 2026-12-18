@@ -1,5 +1,5 @@
-https://mo615-dev.github.io/movaix-studio/
-https://mo615-dev.github.io/movaix-studio/about.html
-https://mo615-dev.github.io/movaix-studio/services.html
-https://mo615-dev.github.io/movaix-studio/projects.html
-https://mo615-dev.github.io/movaix-studio/blog.html
+https://movaaixstudio.onrender.com/
+https://movaaixstudio.onrender.com/about.html
+https://movaaixstudio.onrender.com/services.html
+https://movaaixstudio.onrender.com/projects.html
+https://movaaixstudio.onrender.com/blog.html

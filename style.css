@@ -635,3 +635,85 @@ ul{list-style:none}
   html{scroll-behavior:auto}
   body *{transition-duration:0s!important;animation-duration:1ms!important;animation-delay:0s!important}
 }
+
+/* Compact layouts only. Keep laptop typography and spacing untouched. */
+@media (max-width:900px){
+  body{--gutter:clamp(16px,5.3vw,32px);--section-gap:clamp(48px,14vw,76px)}
+  .navbar,.navbar.scrolled{padding-inline:var(--gutter)}
+  .navbar .nav-logo{font-size:clamp(.85rem,4vw,1.05rem);white-space:nowrap;gap:6px}
+  .navbar .cta-pill{padding:10px 12px!important;gap:5px;white-space:nowrap}
+  .navbar .cta-pill,.menu-btn,.menu-link,.fl-group a{min-height:44px}
+  .menu-overlay.open{overflow-y:auto;background:white}
+  .menu-nav{height:auto;min-height:100svh;padding:90px var(--gutter) 76px}
+  .menu-foot{left:var(--gutter);right:var(--gutter);bottom:24px}
+  .menu-link{display:inline-flex;align-items:center;font-size:clamp(1.65rem,min(9vw,8svh),3.6rem)}
+  .hero-body{padding:106px var(--gutter) 0}
+  .hero-eyebrow{font-size:clamp(.625rem,2.6vw,.75rem);letter-spacing:.08em;line-height:1.5;text-wrap:balance}
+  .hero-h1{font-size:min(12vw,5.8rem);line-height:1.05}
+  .hero-foot{padding:24px 0 40px;gap:22px}
+  .hero-sub,.about-p{font-size:clamp(1rem,3.6vw,1.125rem);line-height:1.6;text-wrap:pretty}
+  .hero-strip{display:none}
+  .ticker{padding-inline:var(--gutter)}
+  .ticker span{font-size:clamp(.66rem,2.55vw,.8rem);line-height:1.5;letter-spacing:.025em}
+  body .page-hero{padding:116px var(--gutter) 48px}
+  .services,.projects,.plans,.about,.contact,body .projects-page{padding:var(--section-gap) var(--gutter)}
+  .page-hero+.projects-page{padding-top:0}
+  .sec-head,.plans .sec-head{margin-bottom:32px}
+  .sec-title,body .page-hero .sec-title,body .about .sec-title,body .footer .footer-cta{
+    font-size:clamp(1.45rem,7.3vw,2.9rem)!important;line-height:1.13;text-wrap:balance;
+    overflow-wrap:anywhere
+  }
+  .page-hero .sec-title{margin-inline:auto}
+  .svc-grid,.plans-grid,.contact-inner,.proj-list{grid-template-columns:minmax(0,1fr)}
+  .svc-card,.plan-card,.contact-form,.form-success{padding:clamp(18px,5.6vw,30px);border-radius:20px}
+  .svc-n,.svc-icon{margin-bottom:16px}
+  .svc-title,.plan-name,.proj-name,.form-success h3{
+    font-size:clamp(1.18rem,5.65vw,1.65rem);line-height:1.2;overflow-wrap:anywhere
+  }
+  .svc-desc,.plan-tag,.plan-feats li,.proj-cat{font-size:1rem;line-height:1.55}
+  .plan-tag,.plan-feats{margin-bottom:24px}
+  .plan-feats{gap:12px}
+  .plan-btn{width:100%}
+  .proj-list{gap:28px;margin-top:28px}
+  .proj-item{gap:12px}
+  .proj-img-wrap{height:auto;aspect-ratio:16/10;border-radius:16px}
+  body .proj-card .proj-card-name{font-size:clamp(1.1rem,5vw,1.6rem)}
+  .about-r{margin-top:24px}
+  .about-p{margin-bottom:18px}
+  .link-arrow{margin:8px 6px;padding-block:10px}
+  .contact-inner{gap:24px}
+  .contact-form{gap:18px}
+  .contact-form :is(input,textarea,select){min-width:0;max-width:100%;padding:14px 12px;font-size:16px}
+  .contact-form input::placeholder{font-size:.83rem}
+  .wa-float{bottom:calc(14px + env(safe-area-inset-bottom));right:14px;padding:10px;z-index:800}
+  .wa-float span,.wa-float::before{display:none}
+  .navbar .cta-pill{flex-shrink:0}
+  .navbar .nav-logo{min-width:0}
+  .navbar .nav-logo svg{flex-shrink:0}
+  .wa-float svg{width:30px;height:30px}
+  body:has(.contact-form:focus-within) .wa-float{visibility:hidden}
+  .footer-inner{padding:var(--section-gap) var(--gutter) 72px;gap:32px}
+  .footer-links{padding-top:28px}
+  .fl-group{gap:2px}
+  .fl-group a{display:flex;align-items:center}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:10px;margin:0}
+  .footer-logo{font-size:1rem}
+  .footer-copy{font-size:.8rem}
+}
+@media (min-width:680px) and (max-width:900px){
+  .svc-grid,.proj-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc-title{font-size:clamp(1.15rem,3vw,1.4rem)}
+}
+@media(max-width:355px){
+  .navbar .cta-pill .arrow,.navbar .cta-pill span{display:none}
+  .navbar .nav-logo{font-size:.79rem}
+  .navbar .nav-logo svg{width:24px}
+}
+@media(max-width:560px){
+  body:has(main article) main{margin-block:24px 56px;font-size:1rem}
+  body:has(main article) nav{gap:4px 16px;margin-bottom:32px;align-items:center}
+  body:has(main article) nav a{padding-block:10px}
+  body:has(main article) nav a:first-child{width:100%;font-weight:700;font-size:1.15rem}
+  body:has(main article) article h1{font-size:clamp(1.9rem,9vw,2.7rem);line-height:1.08;text-wrap:balance}
+  body:has(main article) article h2{font-size:1.35rem;line-height:1.22}
+}

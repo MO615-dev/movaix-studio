@@ -4,8 +4,15 @@
 ════════════════════════════════════════════ */
 
 // ── Blob cursor (disabled on homepage — SplashCursor WebGL handles it) ────────
+const desktopEffects = matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
+if (desktopEffects && document.getElementById('glowCanvas')) {
+  const splash = document.createElement('script');
+  splash.src = 'splash-cursor.js';
+  document.body.appendChild(splash);
+}
+
 const blob = document.getElementById('cursorBlob');
-if (blob) {
+if (desktopEffects && blob) {
   let bx = window.innerWidth / 2, by = window.innerHeight / 2;
   let tx = bx, ty = by;
 
@@ -28,7 +35,7 @@ if (blob) {
 // ── Canvas cursor glow on hero background ────────────────────────────────────
 const glowCanvas = document.getElementById('glowCanvas');
 let gCtx, gW, gH;
-if (glowCanvas) {
+if (desktopEffects && glowCanvas) {
   gCtx = glowCanvas.getContext('2d');
   function resizeGlow() {
     gW = glowCanvas.width  = window.innerWidth;
@@ -70,7 +77,7 @@ if (glowCanvas) {
 }
 
 // ── Magnetic pull on .mag elements ─────────────────────────────────────────
-document.querySelectorAll('.mag').forEach(el => {
+if (desktopEffects) document.querySelectorAll('.mag').forEach(el => {
   el.addEventListener('mousemove', e => {
     const r = el.getBoundingClientRect();
     const dx = (e.clientX - (r.left + r.width / 2)) * .32;
@@ -150,8 +157,7 @@ document.querySelectorAll('.proj-item').forEach(c => projIO.observe(c));
 
 // ── Parallax hero heading on scroll ────────────────────────────────────────
 const heroH1 = document.querySelector('.hero-h1');
-window.addEventListener('scroll', () => {
-  if (!heroH1) return;
+if (desktopEffects && heroH1) window.addEventListener('scroll', () => {
   const y = scrollY;
   heroH1.style.transform = `translateY(${y * 0.18}px)`;
   heroH1.style.opacity = Math.max(0, 1 - y / 600);
@@ -251,8 +257,16 @@ if (waForm) {
 // Keep the showreel off the initial network path and pause offscreen videos.
 const videoObserver = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
-    if (isIntersecting) target.play().catch(() => { target.controls = true; });
-    else target.pause();
+    if (!isIntersecting) target.pause();
+    else if (desktopEffects) target.play().catch(() => {
+      if (!target.closest('.o-char')) target.controls = true;
+    });
   }
 }, { rootMargin: '200px 0px' });
-document.querySelectorAll('video').forEach(video => videoObserver.observe(video));
+document.querySelectorAll('video').forEach(video => {
+  if (desktopEffects) {
+    video.controls = false;
+    video.loop = true;
+  }
+  videoObserver.observe(video);
+});

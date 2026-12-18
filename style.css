@@ -589,3 +589,49 @@ ul{list-style:none}
   .proj-img-wrap{height:240px}
   .radio-group{flex-direction:column;gap:12px}
 }
+
+/* Static lighting and native controls on touch screens and low-motion devices. */
+.video-reel-caption{pointer-events:none}
+@media (max-width:900px), (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce){
+  body,body *{cursor:auto!important}
+  #glowCanvas,#morphCursor,.cursor-blob,.blob{display:none!important}
+  .hero{
+    min-height:100svh;
+    background:radial-gradient(ellipse at 95% 12%,#ffc9ea,transparent 52%),
+      radial-gradient(ellipse at 0 52%,#c4e7ff,transparent 53%),
+      radial-gradient(ellipse at 65% 100%,#ffe7c6,transparent 48%),#f2f1f7;
+  }
+  .navbar.scrolled{background:#f2f1f7;backdrop-filter:none}
+  .hero-strip{backdrop-filter:none}
+  .ticker,.wa-float::before{animation:none}
+  .ticker{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;text-align:center;padding-inline:12px;white-space:normal}
+  .ticker .tick-dot,.ticker span:nth-child(n+8){display:none}
+  .ticker span{font-size:clamp(.6rem,2.4vw,.78rem);letter-spacing:.05em}
+  .hero-eyebrow,.hero-foot,.hero-strip span,.hw,.reveal{
+    animation:none;opacity:1;transform:none;transition:none;
+  }
+  .proj-item .proj-mask{display:none}
+  .video-reel-caption{position:static;padding:20px 24px;background:#111}
+  .video-reel-slogan{font-size:clamp(1.15rem,5vw,2rem)}
+  .menu-link{transition-duration:.24s;transition-delay:0s}
+  .menu-foot{transition-delay:.1s}
+}
+@media(max-width:900px){
+  .hero{min-height:0}
+  .hero-body{padding-top:108px}
+  .hero-foot{padding-bottom:54px}
+  .hero-h1{font-size:12vw;margin-right:0;line-height:1.02}
+  .menu-link{font-size:min(9vw,8svh)}
+  .sec-title,.footer-cta{font-size:min(8vw,3rem)}
+  .contact-inner,.contact-form,.form-group{min-width:0}
+  .form-group input,.form-group select,.form-group textarea{font-size:16px}
+}
+@media(max-width:380px){
+  .navbar,.navbar.scrolled{padding-inline:16px}
+  .nav-logo{font-size:.9rem;gap:6px}
+  .menu-btn{padding:10px 14px;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  body *{transition-duration:0s!important;animation-duration:1ms!important;animation-delay:0s!important}
+}

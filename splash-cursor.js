@@ -8,6 +8,7 @@
  */
 
 (function initSplashCursor(cfg) {
+  if (matchMedia('(max-width: 900px) and (hover: none) and (pointer: coarse)').matches) return;
 
   /* ── Config ──────────────────────────────── */
   const C = Object.assign({
@@ -70,6 +71,9 @@
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
     gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      throw new Error('SplashCursor shader: ' + gl.getShaderInfoLog(s));
+    }
     return s;
   }
   function program(vSrc, fSrc) {
@@ -77,6 +81,9 @@
     gl.attachShader(p, compile(gl.VERTEX_SHADER,   vSrc));
     gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fSrc));
     gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      throw new Error('SplashCursor program: ' + gl.getProgramInfoLog(p));
+    }
     // Cache uniform locations lazily
     const locs = {};
     return {
@@ -222,6 +229,7 @@
   const F_DISPLAY = `
     precision highp float;
     uniform sampler2D uDye;
+    uniform vec2 texelSize;
     uniform float shading;
     varying vec2 vUv;
     varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;

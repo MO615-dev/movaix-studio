@@ -7,25 +7,25 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Projects | Movaix Studio</title>
   <link rel="canonical" href="https://movaaixstudio.onrender.com/projects.html"/>
-  <meta name="description" content="Explore Royal Palace, our Lusion design study and the Air Drawing app."/>
+  <meta name="description" content="Open Movaix Studio website, interface, gesture drawing and dashboard projects."/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="Movaix Studio"/>
   <meta property="og:title" content="Projects | Movaix Studio"/>
   <meta property="og:url" content="https://movaaixstudio.onrender.com/projects.html"/>
-  <meta property="og:description" content="Explore Royal Palace, our Lusion design study and the Air Drawing app. #MovaixStudio #WebDesign"/>
+  <meta property="og:description" content="See seven live Movaix Studio project previews across web design, gesture drawing, education and interactive dashboards. #MovaixStudio #WebDesign"/>
   <meta property="og:image" content="https://movaaixstudio.onrender.com/work/share.jpg"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta property="og:image:alt" content="Movaix Studio — Websites and business automation"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Projects | Movaix Studio"/>
-  <meta name="twitter:description" content="Explore Royal Palace, our Lusion design study and the Air Drawing app."/>
+  <meta name="twitter:description" content="See seven Movaix Studio project previews across web design, gesture drawing, education and interactive dashboards."/>
   <meta name="twitter:image" content="https://movaaixstudio.onrender.com/work/share.jpg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-  <link rel="stylesheet" href="style.css?v=touch3"/>
+  <link rel="stylesheet" href="style.css?v=touch4"/>
   <style>
     /* ── Page Hero ── */
     body { background: #f5f4f0; }
@@ -209,6 +209,12 @@
     #preview button { position:absolute; right:12px; top:12px; border:none; border-radius:50%; width:44px; height:44px; font-size:26px; cursor:pointer; background:white; color:black; }
     #preview h2 { margin:20px 24px 8px; }
     #preview p { margin:0 24px 24px; line-height:1.5; }
+    #preview .preview-live{
+      display:inline-flex;align-items:center;min-height:44px;gap:8px;
+      margin:0 24px 24px;padding:12px 18px;border-radius:99px;
+      background:#fff;color:#111;text-decoration:none;font-size:.92rem;font-weight:650;
+    }
+    #preview .preview-live:hover{background:#d9dcff}
     body:has(#preview[open]) { overflow:hidden; cursor:auto; }
     body:has(#preview[open]) :is(#morphCursor,.trail-dot) { visibility:hidden; }
 
@@ -289,17 +295,17 @@
 <section class="projects-page">
   <div class="proj-grid">
 
-    <button type="button" id="royal" class="proj-card featured" aria-haspopup="dialog">
+    <button type="button" id="royal" data-link="demos/royal-palace/" class="proj-card featured" aria-haspopup="dialog">
       <img class="proj-card-bg" src="work/royal.webp" alt="">
       <span class="proj-card-info">
         <span class="proj-card-num">01</span>
         <span class="proj-card-name">Royal Palace</span>
-        <span class="proj-card-cat">Hotel website ↗</span>
+        <span class="proj-card-cat">Independent hotel website concept ↗</span>
       </span>
       <span hidden class="work-description">Guests can explore suites, compare room features and browse dining and spa options before making a booking enquiry.</span>
       <span class="proj-card-line"></span>
     </button>
-    <button type="button" id="lusion" class="proj-card" aria-haspopup="dialog">
+    <button type="button" id="lusion" data-link="demos/lusion/" class="proj-card" aria-haspopup="dialog">
       <img class="proj-card-bg" src="work/lusion.webp" alt="">
       <span class="proj-card-info">
         <span class="proj-card-num">02</span>
@@ -309,7 +315,7 @@
       <span hidden class="work-description">An independent recreation of the Lusion studio page exploring how animated particles and oversized typography respond to scrolling.</span>
       <span class="proj-card-line"></span>
     </button>
-    <button type="button" id="drawing" class="proj-card" aria-haspopup="dialog">
+    <button type="button" id="drawing" data-link="demos/air-drawing/" class="proj-card" aria-haspopup="dialog">
       <img class="proj-card-bg" src="work/drawing.webp" alt="">
       <span class="proj-card-info">
         <span class="proj-card-num">03</span>
@@ -319,6 +325,46 @@
       <span hidden class="work-description">A webcam tracks hand gestures so users can draw on a digital canvas without a mouse. We built versions for the browser and desktop.</span>
       <span class="proj-card-line"></span>
     </button>
+    <button type="button" id="school-concept" data-link="demos/school-concept/" class="proj-card" aria-haspopup="dialog">
+      <img class="proj-card-bg" src="work/school-preview.webp" alt="" loading="lazy">
+      <span class="proj-card-info">
+        <span class="proj-card-num">04</span>
+        <span class="proj-card-name">School Website Concept</span>
+        <span class="proj-card-cat">Independent homepage design study ↗</span>
+      </span>
+      <span hidden class="work-description">An independent school website design concept. This public preview includes no live student records, admissions or account portals.</span>
+      <span class="proj-card-line"></span>
+    </button>
+    <button type="button" id="hostel-concept" data-link="demos/hostel-concept/" class="proj-card" aria-haspopup="dialog">
+      <img class="proj-card-bg" src="work/hostel-preview.webp" alt="" loading="lazy">
+      <span class="proj-card-info">
+        <span class="proj-card-num">05</span>
+        <span class="proj-card-name">Hostel Portal Concept</span>
+        <span class="proj-card-cat">Student residence interface study ↗</span>
+      </span>
+      <span hidden class="work-description">A sample hostel dashboard concept for room availability and student services. It displays sample data and does not connect to private accounts, files or payments.</span>
+      <span class="proj-card-line"></span>
+    </button>
+    <button type="button" id="assam-flood" data-link="https://mo615-dev.github.io/assam-flood-early-warning/" class="proj-card" aria-haspopup="dialog">
+      <img class="proj-card-bg" src="work/flood-preview.webp" alt="" loading="lazy">
+      <span class="proj-card-info">
+        <span class="proj-card-num">06</span>
+        <span class="proj-card-name">Assam Flood Dashboard</span>
+        <span class="proj-card-cat">Research prototype · sample scenarios ↗</span>
+      </span>
+      <span hidden class="work-description">A Kopili basin flood dashboard prototype for viewing example scenarios and evacuation routes. Follow the demo label. Its sample predictions are not official warnings.</span>
+      <span class="proj-card-line"></span>
+    </button>
+    <button type="button" id="tutedude" data-link="https://mo615-dev.github.io/tutedude-redesign/" class="proj-card" aria-haspopup="dialog">
+      <img class="proj-card-bg" src="work/tutedude-preview.webp" alt="" loading="lazy">
+      <span class="proj-card-info">
+        <span class="proj-card-num">07</span>
+        <span class="proj-card-name">TuteDude Website</span>
+        <span class="proj-card-cat">Education platform design ↗</span>
+      </span>
+      <span hidden class="work-description">An education and mentorship website project. Its demo is hosted separately from Movaix Studio.</span>
+      <span class="proj-card-line"></span>
+    </button>
   </div>
 
   <dialog id="preview" aria-labelledby="preview-title">
@@ -326,6 +372,7 @@
     <img alt="">
     <h2 id="preview-title"></h2>
     <p></p>
+    <a class="preview-live" target="_blank" rel="noopener noreferrer">Open live project ↗</a>
   </dialog>
   <script>
     const preview = document.getElementById('preview');
@@ -334,6 +381,9 @@
         preview.querySelector('img').src = card.querySelector('img').src;
         preview.querySelector('h2').textContent = card.querySelector('.proj-card-name').textContent;
         preview.querySelector('p').textContent = card.querySelector('.work-description').textContent;
+        const live = preview.querySelector('.preview-live');
+        live.href = card.dataset.link;
+        live.textContent = card.dataset.link.startsWith('http') ? 'Open live site ↗' : 'Open live preview ↗';
         preview.showModal();
       });
     });

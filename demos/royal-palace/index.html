@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Royal Palace Website Concept | Movaix Studio</title>
+<meta content="An independent luxury hotel website concept created by Movaix Studio. Booking requests are disabled in this portfolio preview." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Montserrat:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+
+<style>
+.movaix-preview-note{position:relative;z-index:11000;padding:10px 18px;background:#151515;color:#f4ddab;font:600 .8rem/1.5 Arial,sans-serif;text-align:center}
+</style>
+<script>
+document.addEventListener('submit',event=>{
+ if(!event.target.matches('#bookingForm,#newsletterForm'))return;
+ event.preventDefault();
+ event.stopImmediatePropagation();
+ alert('This portfolio preview does not send booking or newsletter requests.');
+},true);
+</script>
+</head>
+<body><aside class="movaix-preview-note" role="note">Independent Royal Palace website concept by Movaix Studio · Not the hotel’s official website · Booking and newsletter requests are disabled.</aside>
+<!-- ═══════════════════════════════════════════
+       CURSOR
+  ═══════════════════════════════════════════ -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<!-- ═══════════════════════════════════════════
+       LOADER
+  ═══════════════════════════════════════════ -->
+<div class="loader" id="loader">
+<div class="loader-inner">
+<div class="loader-line"></div>
+<p class="loader-text">ROYAL PALACE</p>
+<div class="loader-progress">
+<div class="loader-bar" id="loaderBar"></div>
+</div>
+</div>
+</div>
+<!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+<div class="nav-left">
+<a class="nav-link" href="#">Rooms</a>
+<a class="nav-link" href="#">Dining</a>
+<a class="nav-link" href="#">Spa</a>
+</div>
+<div class="nav-logo">
+<a href="#hero">
+<span class="logo-crown">♛</span>
+<span class="logo-text">ROYAL PALACE</span>
+</a>
+</div>
+<div class="nav-right">
+<a class="nav-link" href="#">Gallery</a>
+<a class="nav-link" href="#">About</a>
+<a class="nav-btn" href="#book">Book Now</a>
+</div>
+<button aria-label="Open menu" class="nav-hamburger" id="navHamburger">
+<span></span><span></span><span></span>
+</button>
+</nav>
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+<button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+<div class="mobile-menu-inner">
+<a class="mobile-link" href="#rooms" id="mm1">Rooms &amp; Suites</a>
+<a class="mobile-link" href="#dining" id="mm2">Dining</a>
+<a class="mobile-link" href="#spa" id="mm3">Spa &amp; Wellness</a>
+<a class="mobile-link" href="#gallery" id="mm4">Gallery</a>
+<a class="mobile-link" href="#about" id="mm5">About</a>
+<a class="mobile-link cta" href="#book" id="mm6">Book Now</a>
+</div>
+</div>
+<!-- ═══════════════════════════════════════════
+       HERO — VIDEO BACKGROUND
+  ═══════════════════════════════════════════ -->
+<section class="hero" id="hero">
+<div class="hero-video-wrap">
+<video autoplay="" class="hero-video" id="heroVideo" loop="" muted="" playsinline="">
+<source src="media/suite-tour.mp4" type="video/mp4"/>
+</video>
+<div class="hero-overlay"></div>
+<div class="hero-gradient"></div>
+</div>
+<div class="hero-content">
+<p class="hero-eyebrow reveal-up" id="heroEye">Est. 1897  ·  Jalgaon, India</p>
+<h1 class="hero-title reveal-up" id="heroTitle">
+<span class="hero-title-line">Where Luxury</span>
+<span class="hero-title-line italic">Meets Legacy</span>
+</h1>
+<p class="hero-sub reveal-up" id="heroSub">An unrivalled sanctuary of opulence, crafted for those who demand nothing less than extraordinary.</p>
+<div class="hero-actions reveal-up" id="heroActions">
+<a class="btn btn-gold" href="#book" id="heroBookBtn">Reserve Your Stay</a>
+<a class="btn btn-outline" href="#about" id="heroExploreBtn">Explore More</a>
+</div>
+</div>
+<div class="hero-scroll-hint" id="heroScroll">
+<span class="scroll-line"></span>
+<span class="scroll-label">SCROLL</span>
+</div>
+<!-- Floating badges -->
+<div class="hero-badge left">
+<span class="badge-num">47</span>
+<span class="badge-label">Luxurious<br/>Suites</span>
+</div>
+<div class="hero-badge right">
+<span class="badge-num">5★</span>
+<span class="badge-label">Award<br/>Winning</span>
+</div>
+</section>
+<!-- ═══════════════════════════════════════════
+       MARQUEE STRIP
+  ═══════════════════════════════════════════ -->
+<div class="marquee-strip">
+<div class="marquee-track">
+<span>Luxury Redefined</span>
+<span class="dot">◆</span>
+<span>World-Class Dining</span>
+<span class="dot">◆</span>
+<span>Royal Spa &amp; Wellness</span>
+<span class="dot">◆</span>
+<span>Timeless Elegance</span>
+<span class="dot">◆</span>
+<span>Luxury Redefined</span>
+<span class="dot">◆</span>
+<span>World-Class Dining</span>
+<span class="dot">◆</span>
+<span>Royal Spa &amp; Wellness</span>
+<span class="dot">◆</span>
+<span>Timeless Elegance</span>
+<span class="dot">◆</span>
+</div>
+</div>
+<!-- ═══════════════════════════════════════════
+       ABOUT SECTION
+  ═══════════════════════════════════════════ -->
+<section class="about section" id="about">
+<div class="container">
+<div class="about-grid">
+<div class="about-left">
+<div class="section-label reveal-up">Our Story</div>
+<h2 class="section-title reveal-up">A Century of <em>Unmatched</em> Grandeur</h2>
+<p class="about-text reveal-up">Since 1897, Royal Palace has stood as an enduring symbol of regal hospitality. Nestled in the heart of Jalgaon, our palace was born from a vision of absolute luxury — a place where time slows, and every detail whispers refinement.</p>
+<p class="about-text reveal-up">From hand-woven silks adorning our suites to the finest ingredients sourced for our Michelin-calibre kitchens, we craft experiences that linger in memory long after departure.</p>
+<div class="about-stats reveal-up">
+<div class="stat">
+<span class="stat-num">127</span>
+<span class="stat-label">Years of Excellence</span>
+</div>
+<div class="stat">
+<span class="stat-num">47</span>
+<span class="stat-label">Bespoke Suites</span>
+</div>
+<div class="stat">
+<span class="stat-num">12</span>
+<span class="stat-label">Global Awards</span>
+</div>
+</div>
+<a class="btn btn-gold reveal-up" href="#rooms">Discover Suites</a>
+</div>
+<div class="about-right reveal-right">
+<div class="about-img-stack">
+<div class="about-img-main">
+<img alt="Royal Palace Suite Interior" src="room1.png"/>
+</div>
+<div class="about-img-accent">
+<img alt="Royal Palace Fine Dining" src="dining.png"/>
+</div>
+<div class="about-img-badge">
+<span class="badge-icon">♛</span>
+<span>Since 1897</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════════════════════════════════
+       ROOMS & SUITES
+  ═══════════════════════════════════════════ -->
+<section class="rooms section" id="rooms">
+<div class="container">
+<div class="section-header reveal-up">
+<div class="section-label">Accommodations</div>
+<h2 class="section-title">Rooms &amp; <em>Suites</em></h2>
+<p class="section-sub">Each suite is a private world — a sanctuary conceived for the discerning traveller who expects only the finest.</p>
+</div>
+<div class="rooms-grid">
+<!-- Room Card 1 -->
+<div class="room-card reveal-up" id="room1card">
+<div class="room-img-wrap">
+<img alt="Alpine Prestige Suite" class="room-img" src="room1.png"/>
+<div class="room-overlay"></div>
+<div class="room-tag">Most Popular</div>
+</div>
+<div class="room-info">
+<div class="room-meta">
+<span>75 m²</span><span class="sep">·</span><span>2 Guests</span><span class="sep">·</span><span>Mountain View</span>
+</div>
+<h3 class="room-name">Alpine Prestige Suite</h3>
+<p class="room-desc">Floor-to-ceiling windows frame breathtaking panoramas. Wake to misty peaks and retire to a handcrafted four-poster bed swathed in 1000-thread-count linens.</p>
+<div class="room-footer">
+<div class="room-price">
+<span class="price-from">From</span>
+<span class="price-val">₹28,000</span>
+<span class="price-night">/night</span>
+</div>
+<a class="btn-text-arrow" href="#book" id="bookRoom1">Book Now →</a>
+</div>
+</div>
+</div>
+<!-- Room Card 2 -->
+<div class="room-card reveal-up" id="room2card">
+<div class="room-img-wrap">
+<img alt="Peak Serenity Villa" class="room-img" src="room2.png"/>
+<div class="room-overlay"></div>
+</div>
+<div class="room-info">
+<div class="room-meta">
+<span>110 m²</span><span class="sep">·</span><span>4 Guests</span><span class="sep">·</span><span>Private Terrace</span>
+</div>
+<h3 class="room-name">Peak Serenity Villa</h3>
+<p class="room-desc">A private villa experience with a dedicated butler, stone fireplace, and a plunge pool overlooking ancient forests. Perfect for intimate celebrations.</p>
+<div class="room-footer">
+<div class="room-price">
+<span class="price-from">From</span>
+<span class="price-val">₹48,000</span>
+<span class="price-night">/night</span>
+</div>
+<a class="btn-text-arrow" href="#book" id="bookRoom2">Book Now →</a>
+</div>
+</div>
+</div>
+<!-- Room Card 3 -->
+<div class="room-card reveal-up" id="room3card">
+<div class="room-img-wrap">
+<img alt="Royal Grand Suite" class="room-img" src="room3.png"/>
+<div class="room-overlay"></div>
+<div class="room-tag gold">Signature</div>
+</div>
+<div class="room-info">
+<div class="room-meta">
+<span>185 m²</span><span class="sep">·</span><span>6 Guests</span><span class="sep">·</span><span>360° Views</span>
+</div>
+<h3 class="room-name">Royal Grand Suite</h3>
+<p class="room-desc">Our crown jewel. A palatial sanctuary across two levels, featuring a private dining room, crystal chandelier, and an observation deck with 360° horizon views.</p>
+<div class="room-footer">
+<div class="room-price">
+<span class="price-from">From</span>
+<span class="price-val">₹95,000</span>
+<span class="price-night">/night</span>
+</div>
+<a class="btn-text-arrow" href="#book" id="bookRoom3">Book Now →</a>
+</div>
+</div>
+</div>
+</div>
+<div class="rooms-cta reveal-up">
+<a class="btn btn-outline" href="#" id="viewAllRooms">View All Suites</a>
+</div>
+</div>
+</section>
+<!-- ═══════════════════════════════════════════
+       EXPERIENCE STRIP — FULL WIDTH
+  ═══════════════════════════════════════════ -->
+<section class="experience-strip">
+<div class="exp-bg">
+<img alt="Royal Palace Experience" src="spa.png"/>
+<div class="exp-overlay"></div>
+</div>
+<div class="exp-content">
+<p class="exp-eyebrow reveal-up">The Royal Experience</p>
+<h2 class="exp-title reveal-up">Every Moment,<br/><em>Perfectly Orchestrated</em></h2>
+<p class="exp-sub reveal-up">Our concierge team anticipates every desire before it's voiced. From private helicopter tours to candlelit forest dinners, we transform the extraordinary into the everyday.</p>
+<a class="btn btn-gold reveal-up" href="#book" id="expBookBtn">Begin Your Journey</a>
+</div>
+</section>
+<!-- ═══════════════════════════════════════════
+       DINING
+  ═══════════════════════════════════════════ -->
+<section class="dining section" id="dining">
+<div class="container">
+<div class="dining-grid">
+<div class="dining-left reveal-right">
+<div class="dining-img-wrap">
+<img alt="Royal Palace Fine Dining" src="dining.png"/>
+</div>
+</div>
+<div class="dining-right">
+<div class="section-label reveal-up">Gastronomy</div>
+<h2 class="section-title reveal-up">The Art of <em>Fine Dining</em></h2>
+<p class="dining-text reveal-up">Our culinary philosophy is simple: only the finest ingredients, prepared with obsessive care. Our award-winning chef curates seasonal menus that weave local heritage with global technique.</p>
+<div class="dining-features reveal-up">
+<div class="dining-feat">
+<span class="feat-icon">✦</span>
+<div>
+<strong>The Crown Restaurant</strong>
+<p>Tasting menus with wine pairings by our master sommelier</p>
+</div>
+</div>
+<div class="dining-feat">
+<span class="feat-icon">✦</span>
+<div>
+<strong>The Terrace Lounge</strong>
+<p>Afternoon high tea and curated cocktails under open skies</p>
+</div>
+</div>
+<div class="dining-feat">
+<span class="feat-icon">✦</span>
+<div>
+<strong>Private Dining</strong>
+<p>Bespoke experiences — from rooftop dinners to forest banquets</p>
+</div>
+</div>
+</div>
+<a class="btn btn-gold reveal-up" href="#book" id="diningReserveBtn">Reserve a Table</a>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════════════════════════════════
+       SPA
+  ═══════════════════════════════════════════ -->
+<section class="spa section" id="spa">
+<div class="container">
+<div class="section-header reveal-up">
+<div class="section-label">Rejuvenation</div>
+<h2 class="section-title">Spa &amp; <em>Wellness</em></h2>
+<p class="section-sub">A realm of tranquillity where ancient rituals meet modern science. Surrender to pure restoration.</p>
+</div>
+<div class="spa-grid">
+<div class="spa-card reveal-up" id="spa1">
+<div class="spa-icon">◈</div>
+<h3>Royal Hammam</h3>
+<p>A centuries-old Ottoman ritual reimagined with aromatic oils, rose petals, and heated marble slabs.</p>
+</div>
+<div class="spa-card reveal-up" id="spa2">
+<div class="spa-icon">◈</div>
+<h3>Infinity Pool</h3>
+<p>An 80-metre heated infinity pool seemingly suspended above the landscape, open year-round.</p>
+</div>
+<div class="spa-card reveal-up" id="spa3">
+<div class="spa-icon">◈</div>
+<h3>Ayurvedic Retreat</h3>
+<p>Ancient Indian healing therapies, personalised to your dosha and delivered by master practitioners.</p>
+</div>
+<div class="spa-card reveal-up" id="spa4">
+<div class="spa-icon">◈</div>
+<h3>Fitness Atelier</h3>
+<p>A state-of-the-art wellness studio with personal trainers, yoga masters, and meditation spaces.</p>
+</div>
+</div>
+<div class="spa-feature-img reveal-up">
+<img alt="Royal Palace Spa" src="spa.png"/>
+<div class="spa-feature-overlay">
+<p>"The body achieves what the mind believes."</p>
+<span>— Royal Palace Wellness Philosophy</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════════════════════════════════
+       TESTIMONIALS
+  ═══════════════════════════════════════════ -->
+<section class="testimonials section" id="testimonials">
+<div class="container">
+<div class="section-header reveal-up">
+<div class="section-label">Guest Voices</div>
+<h2 class="section-title">Words of <em>Distinction</em></h2>
+</div>
+<div class="testimonials-slider" id="testimonialsSlider">
+<div class="testimonial-track" id="testimonialTrack">
+<div class="testimonial-slide">
+<div class="stars">★★★★★</div>
+<blockquote>"Royal Palace redefined what luxury means to us. Every single element — from the thread count of the sheets to the temperature of the pool — was perfection incarnate."</blockquote>
+<div class="testimonial-author">
+<div class="author-avatar">AK</div>
+<div>
+<strong>Arjun Kapoor</strong>
+<span>Mumbai, India</span>
+</div>
+</div>
+</div>
+<div class="testimonial-slide">
+<div class="stars">★★★★★</div>
+<blockquote>"I have stayed in the finest hotels across Europe and Asia. Royal Palace stands alone. The concierge arranged a private dawn helicopter flight over the valley — something I'll never forget."</blockquote>
+<div class="testimonial-author">
+<div class="author-avatar">SM</div>
+<div>
+<strong>Sofia Marchetti</strong>
+<span>Milan, Italy</span>
+</div>
+</div>
+</div>
+<div class="testimonial-slide">
+<div class="stars">★★★★★</div>
+<blockquote>"The Royal Grand Suite is unlike anything in the world. Our anniversary dinner on the private terrace beneath a canopy of stars was the most romantic evening of our lives."</blockquote>
+<div class="testimonial-author">
+<div class="author-avatar">RJ</div>
+<div>
+<strong>Ravi &amp; Priya Joshi</strong>
+<span>Delhi, India</span>
+</div>
+</div>
+</div>
+</div>
+<div class="testimonial-controls">
+<button aria-label="Previous" class="t-prev" id="tPrev">←</button>
+<div class="t-dots">
+<span class="t-dot active" id="dot0"></span>
+<span class="t-dot" id="dot1"></span>
+<span class="t-dot" id="dot2"></span>
+</div>
+<button aria-label="Next" class="t-next" id="tNext">→</button>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════════════════════════════════
+       BOOKING SECTION
+  ═══════════════════════════════════════════ -->
+<section class="booking section" id="book">
+<div class="booking-bg">
+<img alt="Book Royal Palace" src="room3.png"/>
+<div class="booking-overlay"></div>
+</div>
+<div class="container">
+<div class="booking-content">
+<div class="booking-text reveal-up">
+<div class="section-label">Reservations</div>
+<h2 class="section-title">Begin Your <em>Royal</em> Story</h2>
+<p>Let us craft a stay as unique as you. Our reservations team is available 24 hours a day, 365 days a year.</p>
+</div>
+<form class="booking-form reveal-up" id="bookingForm">
+<div class="form-row">
+<div class="form-group">
+<label for="checkin">Check In</label>
+<input id="checkin" name="checkin" type="date"/>
+</div>
+<div class="form-group">
+<label for="checkout">Check Out</label>
+<input id="checkout" name="checkout" type="date"/>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="guests">Guests</label>
+<select id="guests" name="guests">
+<option>1 Guest</option>
+<option>2 Guests</option>
+<option>3 Guests</option>
+<option>4+ Guests</option>
+</select>
+</div>
+<div class="form-group">
+<label for="suite">Suite Type</label>
+<select id="suite" name="suite">
+<option>Alpine Prestige Suite</option>
+<option>Peak Serenity Villa</option>
+<option>Royal Grand Suite</option>
+</select>
+</div>
+</div>
+<button class="btn btn-gold full" id="bookSubmitBtn" type="submit">Check Availability</button>
+</form>
+</div>
+</div>
+</section>
+<!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+<footer class="footer">
+<div class="footer-top">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<div class="footer-logo">
+<span class="logo-crown">♛</span>
+<span>ROYAL PALACE</span>
+</div>
+<p class="footer-tagline">Where Luxury Meets Legacy</p>
+<p class="footer-addr">Independent visual concept by Movaix Studio</p>
+<p class="footer-contact">
+<a href="../../#contact" target="_self">Contact Movaix Studio</a><br/>
+<a href="../../#contact" target="_self">Contact Movaix Studio</a>
+</p>
+</div>
+<div class="footer-col">
+<h4>Experience</h4>
+<ul>
+<li><a href="#rooms">Rooms &amp; Suites</a></li>
+<li><a href="#dining">Dining</a></li>
+<li><a href="#spa">Spa &amp; Wellness</a></li>
+<li><a href="#">Events &amp; Weddings</a></li>
+<li><a href="#">Concierge</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>The Palace</h4>
+<ul>
+<li><a href="#about">Our Story</a></li>
+<li><a href="#">Awards</a></li>
+<li><a href="#">Press</a></li>
+<li><a href="#">Sustainability</a></li>
+<li><a href="#">Careers</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Stay Connected</h4>
+<p>Subscribe to receive exclusive offers and curated travel inspiration.</p>
+<form class="newsletter-form" id="newsletterForm">
+<input id="newsletterEmail" placeholder="Your email address" type="email"/>
+<button id="newsletterSubmit" type="submit">→</button>
+</form>
+<div class="social-links">
+<a aria-label="Instagram" class="social-link" href="#" id="socialInstagram">Instagram</a>
+<a aria-label="Facebook" class="social-link" href="#" id="socialFacebook">Facebook</a>
+<a aria-label="Twitter" class="social-link" href="#" id="socialTwitter">Twitter</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<div class="container">
+<p>© 2024 Royal Palace Hotel. All rights reserved.</p>
+<div class="footer-legal">
+<a href="#">Privacy Policy</a>
+<a href="#">Terms of Service</a>
+<a href="#">Cookie Policy</a>
+</div>
+</div>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

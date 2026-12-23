@@ -7,7 +7,6 @@
  */
 
 (function initSplashCursor() {
-  if (matchMedia('(hover: none) and (pointer: coarse)').matches) return;
 
   /* ── Config ──────────────────────────────── */
   const C = {
@@ -25,6 +24,7 @@
   };
   const introSplats = 6;
   let hue = 0;
+  const touchOnly = matchMedia('(hover: none) and (pointer: coarse)').matches;
 
   /* ── Canvas setup ────────────────────────── */
   const canvas = document.createElement('canvas');
@@ -52,6 +52,7 @@
   // A lightweight coloured trail for browsers without floating-point WebGL.
   function useCanvasTrail() {
     const layer = canvas.cloneNode();
+    layer.id = touchOnly ? 'touchTrailCanvas' : 'splashCanvas';
     layer.style.filter = 'blur(7px)';
     canvas.replaceWith(layer);
     const ctx = layer.getContext('2d');
@@ -82,22 +83,24 @@
       frame = trail.length ? requestAnimationFrame(draw) : 0;
     }
     function fit() {
-      layer.width = layer.clientWidth;
-      layer.height = layer.clientHeight;
+      const ratio = touchOnly ? Math.min(1,1000 / Math.max(layer.clientWidth,layer.clientHeight)) : 1;
+      layer.width = Math.max(1,Math.round(layer.clientWidth * ratio));
+      layer.height = Math.max(1,Math.round(layer.clientHeight * ratio));
     }
     fit();
     window.addEventListener('resize', fit);
     window.addEventListener('pointermove', e => {
-      if (e.pointerType === 'touch') return;
+      if (touchOnly ? e.pointerType !== 'touch' : e.pointerType === 'touch') return;
       const rgb = nextColor().map(channel => Math.round(channel * 255));
       const color = `rgb(${rgb.join(',')})`;
-      trail.push({x:e.clientX,y:e.clientY,time:performance.now(),color});
+      const ratio = layer.width / layer.clientWidth;
+      trail.push({x:e.clientX*ratio,y:e.clientY*ratio,time:performance.now(),color});
       if (trail.length > 40) trail.shift();
       if (!frame) frame = requestAnimationFrame(draw);
     }, {passive:true});
   }
 
-  if (!gl) return useCanvasTrail();
+  if (touchOnly || !gl) return useCanvasTrail();
   const isWebGL2 = !!gl.texImage3D;
   const halfFloat = gl.HALF_FLOAT || gl.getExtension('OES_texture_half_float')?.HALF_FLOAT_OES;
   const renderable = isWebGL2 ? gl.getExtension('EXT_color_buffer_float') :

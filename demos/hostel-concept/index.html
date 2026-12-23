@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Student Residence Portal — Movaix Studio</title>
+  <meta name="description" content="An interactive visual concept for a student hostel portal, created by Movaix Studio.">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;color:#f5f7fb;background:#0b1018;font-family:Inter,Segoe UI,Arial,sans-serif}
+    a{color:inherit}
+    .page{max-width:1190px;margin:auto;padding:clamp(22px,5vw,68px)}
+    .nav{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+    .brand{display:flex;gap:11px;align-items:center}
+    .mark{display:grid;width:40px;height:40px;place-items:center;border:1px solid #6977ad;border-radius:13px;color:#9bacff}
+    .nav a:last-child{color:#aebce7;text-decoration:none}
+    .hero{padding-block:clamp(46px,9vw,108px) 42px}
+    .eyebrow,.label{color:#a5b1ce;font-size:.77rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+    h1{max-width:790px;margin:18px 0 17px;font-size:clamp(2.5rem,7vw,5.7rem);letter-spacing:-.06em;line-height:.99}
+    .intro{max-width:690px;color:#aeb7c9;font-size:clamp(1rem,2vw,1.18rem);line-height:1.7}
+    .dashboard{padding:clamp(19px,4vw,37px);border:1px solid #273141;border-radius:25px;background:linear-gradient(148deg,#161f2c,#0f1621 70%)}
+    .dash-top{display:flex;gap:20px;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid #2c3748}
+    .dash-top h2{margin:5px 0 0;font-size:clamp(1.35rem,3vw,2rem)}
+    .tag{padding:9px 12px;border:1px solid #36534c;border-radius:99px;color:#8be0be;font-size:.74rem}
+    .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:20px}
+    .tile{min-width:0;padding:19px;border:1px solid #293648;border-radius:17px;background:#151e2a}
+    .tile span{display:block;color:#9eabc0;font-size:.88rem;line-height:1.5}
+    .value{margin:17px 0 5px;color:#eaf0ff;font-size:clamp(1.5rem,4vw,2.4rem);font-weight:750;letter-spacing:-.04em}
+    .value small{font-size:.8rem;font-weight:500}
+    .bar{height:8px;margin-top:16px;overflow:hidden;border-radius:99px;background:#283244}
+    .bar i{display:block;width:68%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#708eff,#8ab8ff)}
+    .split{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}
+    .panel{padding:23px;border:1px solid #293648;border-radius:17px;background:#151e2a}
+    .panel h3{margin:0 0 20px;font-size:1rem}
+    .line{display:flex;justify-content:space-between;gap:18px;margin:16px 0;color:#c2cad8;font-size:.9rem}
+    .status{color:#8be0be}
+    .floor{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+    .room{height:32px;border:1px solid #34405a;border-radius:8px;background:#1b2935}
+    .room.busy{background:#5369a0;border-color:#7189cb}
+    .notice{margin-top:23px;padding:16px 19px;border:1px solid #515039;border-radius:14px;background:#292717;color:#e9df9c;font-size:.87rem;line-height:1.55}
+    .foot{display:flex;justify-content:space-between;gap:15px;margin-top:32px;color:#95a0b3;font-size:.84rem}
+    .foot a{text-decoration:none;color:#c0cbff}
+    @media(max-width:640px){
+      .tiles{grid-template-columns:1fr}
+      .tile{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px}
+      .tile .value{grid-column:2;grid-row:1 / span 2;margin:0}
+      .tile .bar{grid-column:1/-1}
+      .split{grid-template-columns:1fr}
+      .foot{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+  <nav class="nav" aria-label="Preview navigation">
+    <span class="brand"><span class="mark" aria-hidden="true">HP</span>Hostel Portal concept</span>
+    <a href="../../projects.html">Back to Movaix Studio ↗</a>
+  </nav>
+  <section class="hero">
+    <p class="eyebrow">Student services · interface concept</p>
+    <h1>A calmer way to manage student residence.</h1>
+    <p class="intro">A visual design study showing how room availability, student requests and residence services could share one clear dashboard.</p>
+  </section>
+  <section class="dashboard" aria-label="Example hostel dashboard">
+    <header class="dash-top"><div><span class="label">Residence overview</span><h2>Good morning, Riya</h2></div><span class="tag">● SAMPLE DATA</span></header>
+    <div class="tiles">
+      <article class="tile"><span>Open beds</span><strong class="value">24 <small>available</small></strong><span>Across the sample residence</span></article>
+      <article class="tile"><span>Occupancy</span><strong class="value">76<small>%</small></strong><span>Current sample capacity</span><div class="bar" aria-hidden="true"><i></i></div></article>
+      <article class="tile"><span>My request</span><strong class="value" style="color:#8be0be">In review</strong><span>Typical design state</span></article>
+    </div>
+    <div class="split">
+      <article class="panel"><h3>Residence services</h3>
+        <div class="line"><span>Room preferences</span><span class="status">● Ready</span></div>
+        <div class="line"><span>Maintenance requests</span><span class="status">● Ready</span></div>
+        <div class="line"><span>Document review</span><span class="status">● Ready</span></div>
+        <div class="line"><span>Fee records</span><span class="status">● Ready</span></div>
+      </article>
+      <article class="panel"><h3>Room availability</h3><div class="floor" aria-hidden="true">
+        <i class="room busy"></i><i class="room"></i><i class="room busy"></i><i class="room"></i><i class="room busy"></i>
+        <i class="room"></i><i class="room busy"></i><i class="room"></i><i class="room busy"></i><i class="room"></i>
+        <i class="room busy"></i><i class="room busy"></i><i class="room"></i><i class="room"></i><i class="room busy"></i>
+      </div><div class="line"><span>Rooms shown</span><span>15 sample rooms</span></div></article>
+    </div>
+  </section>
+  <p class="notice"><strong>Portfolio preview.</strong> All names and numbers are sample data. This page does not connect to the private hostel system. Sign-in, document uploads and fee payments are unavailable here.</p>
+  <footer class="foot"><span>Student Residence Portal · UI design concept</span><a href="../../#contact">Ask Movaix Studio about a project ↗</a></footer>
+</main>
+</body>
+</html>

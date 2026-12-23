@@ -193,6 +193,53 @@ if (ticker) {
   ticker.addEventListener('pointerleave', () => ticker.style.animationPlayState = 'running');
 }
 
+// Make the mobile pricing cards easy to explore with swipes or buttons.
+const planScroller = document.querySelector('.plans-grid');
+const planControls = document.querySelector('.plans-controls');
+if (planScroller && planControls) {
+  const planCards = [...planScroller.querySelectorAll('.plan-card')];
+  const previous = planControls.querySelector('.plans-prev');
+  const next = planControls.querySelector('.plans-next');
+  const position = planControls.querySelector('.plans-position');
+  const mobilePlanQuery = matchMedia('(max-width: 900px)');
+  let activePlan = 0;
+  function updatePlans() {
+    const isMobile = mobilePlanQuery.matches;
+    planControls.hidden = !isMobile;
+    if (!isMobile) {
+      planScroller.scrollLeft = 0;
+      return;
+    }
+    previous.disabled = activePlan === 0;
+    next.disabled = activePlan === planCards.length - 1;
+    position.textContent = `${activePlan + 1} of ${planCards.length}`;
+  }
+  function goToPlan(index) {
+    activePlan = Math.max(0,Math.min(index,planCards.length-1));
+    planCards[activePlan].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+    updatePlans();
+  }
+  previous.addEventListener('click', () => goToPlan(activePlan-1));
+  next.addEventListener('click', () => goToPlan(activePlan+1));
+  const planObserver = new IntersectionObserver(() => {
+    if (!mobilePlanQuery.matches) return;
+    const viewport = planScroller.getBoundingClientRect();
+    const visibility = planCards.map((card,index) => {
+      const rect = card.getBoundingClientRect();
+      const width = Math.max(0,Math.min(rect.right,viewport.right)-Math.max(rect.left,viewport.left));
+      return {index,ratio:rect.width ? width/rect.width : 0};
+    });
+    const highest = Math.max(...visibility.map(item=>item.ratio));
+    if (highest <= 0) return;
+    const tied = visibility.filter(item=>highest-item.ratio < .01);
+    activePlan = tied.some(item=>item.index===activePlan) ? activePlan : tied[0].index;
+    updatePlans();
+  }, {root:planScroller,threshold:[0,.6,1]});
+  planCards.forEach(card=>planObserver.observe(card));
+  mobilePlanQuery.addEventListener('change', updatePlans);
+  updatePlans();
+}
+
 // ── Plan Selection & Form Scrolling ──────────────────────────────────────────
 const planBtns = document.querySelectorAll('.plan-btn');
 const waPlanSelect = document.getElementById('waPlan');

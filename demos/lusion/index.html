@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Independent Lusion Design Study | Movaix Studio</title>
+<meta content="An independent web animation and visual design study by Movaix Studio. Not an official Lusion website." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+
+<style>
+.movaix-preview-note{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:999999;width:max-content;max-width:94vw;padding:10px 15px;border-radius:13px;background:#e7f0ff;color:#172238;box-shadow:0 5px 28px #03070c88;font:600 clamp(.69rem,1.6vw,.84rem)/1.45 Arial,sans-serif;text-align:center}
+</style>
+</head>
+<body><a class="movaix-preview-note" href="../../projects.html">Independent Lusion inspired visual study by Movaix Studio · Unaffiliated with Lusion · Back to projects ↗</a>
+<!-- WebGL Canvas -->
+<canvas id="webgl"></canvas>
+<!-- Blue edge vignette -->
+<div aria-hidden="true" class="vignette"></div>
+<!-- Fixed Header -->
+<header class="header" id="header">
+<a aria-label="Movaix Studio projects" class="logo" href="../../projects.html">LUSION</a>
+<button aria-label="Open menu" class="menu-btn" id="menuBtn">
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+</button>
+</header>
+<!-- Menu Overlay -->
+<div class="menu-overlay" id="menuOverlay">
+<nav class="menu-nav">
+<a aria-label="Movaix Studio projects" class="menu-link" href="../../projects.html">Work</a>
+<a class="menu-link active" href="../../about.html">About</a>
+<a class="menu-link" href="#">Contact</a>
+<a class="menu-link" href="#">Lab</a>
+</nav>
+<div class="menu-footer">
+<a href="https://twitter.com/lusionltd" target="_blank">Twitter</a>
+<a href="https://instagram.com/lusionltd" target="_blank">Instagram</a>
+</div>
+</div>
+<!-- Fixed left hero title overlay -->
+<div class="hero-title" id="heroTitle">
+<span class="ht we-are">WE ARE</span>
+<span class="ht lusion-bold">LUSION</span>
+<span class="ht creative">A CREATIVE</span>
+<span class="ht italic">PRODUCTION</span>
+<span class="ht italic">STUDIO</span>
+</div>
+<!-- Crosshair grid markers -->
+<div aria-hidden="true" class="crosshairs">
+<span class="ch">+</span>
+<span class="ch">+</span>
+<span class="ch">+</span>
+<span class="ch">+</span>
+<span class="ch">+</span>
+</div>
+<!-- Right side scroll indicator -->
+<div aria-hidden="true" class="scroll-bar-wrap">
+<div class="scroll-bar-track">
+<div class="scroll-bar-fill" id="scrollBarFill"></div>
+</div>
+</div>
+<!-- Bottom: Large LUSION + Scroll text -->
+<div class="bottom-hero" id="bottomHero">
+<div class="lusion-large" id="lusionLarge">LUSION</div>
+<p class="scroll-hint" id="scrollHint">SCROLL TO EXPLORE</p>
+</div>
+<!-- Bottom right: Crafting text -->
+<div class="crafting" id="craftingText">
+<p>CRAFTING UNIQUE</p>
+<p>DIGITAL EXPERIENCES</p>
+</div>
+<!-- Scrollable main -->
+<main id="main">
+<!-- WebGL experience scroll space -->
+<div style="height: 450vh;"></div>
+<!-- About Section -->
+<section class="section s-about" id="sAbout">
+<div class="container">
+<div class="about-grid">
+<div class="about-col-left">
+<h2 class="section-eyebrow">About</h2>
+</div>
+<div class="about-col-right">
+<p class="about-body">
+              Lusion is a creative production studio built by a team of designers, developers and storytellers who share a passion for pushing digital craft to its limits. We partner with the world's most ambitious brands to create experiences that feel truly alive.
+            </p>
+<p class="about-body">
+              From concept to code, we combine cinematic art direction with WebGL and real-time 3D to make the web a more beautiful, more immersive place.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Capabilities Section -->
+<section class="section s-capabilities" id="sCapabilities">
+<div class="container">
+<p class="section-label">CAPABILITIES</p>
+<ul class="cap-list">
+<li class="cap-item">
+<span class="cap-num">01</span>
+<span class="cap-name">Creative Direction</span>
+<span class="cap-arrow">↗</span>
+</li>
+<li class="cap-item">
+<span class="cap-num">02</span>
+<span class="cap-name">3D &amp; Motion Design</span>
+<span class="cap-arrow">↗</span>
+</li>
+<li class="cap-item">
+<span class="cap-num">03</span>
+<span class="cap-name">WebGL Development</span>
+<span class="cap-arrow">↗</span>
+</li>
+<li class="cap-item">
+<span class="cap-num">04</span>
+<span class="cap-name">Interactive Design</span>
+<span class="cap-arrow">↗</span>
+</li>
+<li class="cap-item">
+<span class="cap-num">05</span>
+<span class="cap-name">Campaign Production</span>
+<span class="cap-arrow">↗</span>
+</li>
+<li class="cap-item">
+<span class="cap-num">06</span>
+<span class="cap-name">Immersive Experiences</span>
+<span class="cap-arrow">↗</span>
+</li>
+</ul>
+</div>
+</section>
+<!-- Awards Section -->
+<section class="section s-awards" id="sAwards">
+<div class="container">
+<p class="section-label">RECOGNITION</p>
+<div class="awards-grid">
+<div class="award-item">
+<span class="award-num">10×</span>
+<span class="award-name">Awwwards Site of the Day</span>
+</div>
+<div class="award-item">
+<span class="award-num">5×</span>
+<span class="award-name">FWA of the Day</span>
+</div>
+<div class="award-item">
+<span class="award-num">3×</span>
+<span class="award-name">CSS Design Awards</span>
+</div>
+<div class="award-item">
+<span class="award-num">2×</span>
+<span class="award-name">Cannes Lions</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="site-footer" id="siteFooter">
+<div class="container footer-inner">
+<div class="footer-top">
+<div class="footer-logo">LUSION</div>
+<nav class="footer-nav">
+<a aria-label="Movaix Studio projects" href="../../projects.html">Work</a>
+<a href="../../about.html">About</a>
+<a href="#">Contact</a>
+</nav>
+</div>
+<div class="footer-bottom-row">
+<p class="footer-copy">Independent design study · Movaix Studio</p>
+<div class="footer-socials">
+<a href="https://twitter.com/lusionltd" rel="noopener" target="_blank">Twitter</a>
+<a href="https://instagram.com/lusionltd" rel="noopener" target="_blank">Instagram</a>
+<a href="https://linkedin.com/company/lusion" rel="noopener" target="_blank">LinkedIn</a>
+</div>
+</div>
+</div>
+</footer>
+</main>
+<!-- Three.js r134 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

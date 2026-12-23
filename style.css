@@ -581,18 +581,13 @@ body:has(#glowCanvas,#cursorBlob){
 
 /* Touch gestures always belong to the browser, including in landscape. */
 @media (hover:none) and (pointer:coarse){
-  #glowCanvas,#splashCanvas,#morphCursor,.trail-dot,.cursor-blob{display:none}
+  #glowCanvas,#morphCursor,.trail-dot,.cursor-blob{display:none}
 }
 @media (max-width:900px), (hover:none) and (pointer:coarse){
   .wa-float{bottom:calc(14px + env(safe-area-inset-bottom));right:14px;padding:10px;z-index:800}
   .wa-float span{display:none}
   .wa-float svg{width:30px;height:30px}
 }
-@media (max-width:900px) and (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  body *{transition-duration:0s!important;animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
-}
-
 /* Compact layouts only. Keep laptop typography and spacing untouched. */
 @media (max-width:900px){
   html{scroll-padding-top:80px}
@@ -627,9 +622,32 @@ body:has(#glowCanvas,#cursorBlob){
     overflow-wrap:anywhere
   }
   .page-hero .sec-title{margin-inline:auto}
-  .svc-grid,.plans-grid,.contact-inner,.proj-list{grid-template-columns:minmax(0,1fr)}
+  .svc-grid,.contact-inner,.proj-list{grid-template-columns:minmax(0,1fr)}
+  .plans-grid{
+    display:flex;max-width:none;margin-inline:calc(-1 * var(--gutter));
+    padding-inline:var(--gutter);gap:14px;overflow-x:auto;
+    overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch
+  }
+  .plans-grid::-webkit-scrollbar{display:none}
+  .plans-grid>.plan-card{
+    flex:0 0 min(84vw,390px);max-width:100%;
+    scroll-snap-align:center;scroll-snap-stop:always
+  }
+  .plans-controls{
+    display:flex;align-items:center;justify-content:center;gap:20px;
+    padding-top:20px
+  }
+  .plans-controls button{
+    display:flex;width:44px;height:44px;align-items:center;justify-content:center;
+    border:1px solid rgba(0,0,0,.15);border-radius:50%;
+    background:#fff;color:#0a0a0a;font-size:1.15rem
+  }
+  .plans-controls button:disabled{opacity:.35}
+  .plans-position{min-width:78px;text-align:center;font-size:.75rem;letter-spacing:.04em}
+  .plans-position:empty{display:none}
   .svc-grid{gap:16px}
-  .plans-grid{max-width:460px}
+  .plans-grid{max-width:none}
   .svc-card,.plan-card,.contact-form,.form-success{padding:clamp(18px,5.6vw,30px);border-radius:20px}
   .svc-n,.svc-icon{margin-bottom:16px}
   .svc-title,.plan-name,.proj-name,.form-success h3{

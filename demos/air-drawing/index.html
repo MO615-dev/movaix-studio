@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Air Drawing | Movaix Studio</title>
+<link href="style.css" rel="stylesheet"/>
+<meta content="An interactive hand tracking and air drawing experiment by Movaix Studio." name="description"/>
+<style>
+.movaix-preview-note{position:fixed;z-index:10000;right:14px;top:14px;max-width:min(610px,92vw);padding:11px 15px;border:1px solid #a59eff88;border-radius:99px;background:#111827ee;color:#f4f2ff;font:600 .77rem/1.45 Inter,Arial,sans-serif;text-align:center;text-decoration:none;backdrop-filter:blur(12px)}
+@media(max-width:520px){.movaix-preview-note{right:10px;left:10px;top:10px;width:auto;border-radius:13px}}
+</style>
+</head>
+<body><a class="movaix-preview-note" href="../../projects.html">Air Drawing by Movaix Studio · Camera access starts only when you choose a mode · Back to projects ↗</a>
+<!-- LOADING OVERLAY -->
+<div class="overlay" id="loading">
+<div class="loader">
+<div class="ring"></div>
+<div class="ring"></div>
+<div class="ring"></div>
+<p>Initializing AI Core...</p>
+</div>
+</div>
+<!-- HOME HUD -->
+<main id="home">
+<div class="grid-bg"></div>
+<div class="hud-container">
+<header>
+<h1 class="glitch" data-text="AIR DRAWING SYSTEM">AIR DRAWING SYSTEM</h1>
+<h2>Iron Man Holographic Interface</h2>
+<div class="status-bar">
+<span>SYS.ONLINE</span>
+<span>CV.READY</span>
+<span>TRACKING.IDLE</span>
+</div>
+</header>
+<section class="controls">
+<!-- Floating Glass Panels -->
+<button class="holo-btn" id="btn-draw">
+<span class="icon">✍️</span>
+<span class="text">START AIR DRAWING</span>
+<div class="btn-glow"></div>
+</button>
+<button class="holo-btn accent-orange" id="btn-hud">
+<span class="icon">🖐️</span>
+<span class="text">HAND HUD MODE</span>
+<div class="btn-glow"></div>
+</button>
+</section>
+<!-- Scroll Indicator -->
+<div class="scroll-prompt">
+<p>SYSTEM INSTRUCTIONS</p>
+<div class="chevron"></div>
+</div>
+</div>
+<!-- SCROLL SECTION -->
+<section id="instructions">
+<div class="glass-card hidden">
+<h3>HOW IT WORKS</h3>
+<p>Advanced real-time computer vision processes physical hand gestures via neural networks to manipulate augmented holograms.</p>
+</div>
+<div class="glass-card hidden">
+<h3>GESTURE CONTROLS</h3>
+<ul>
+<li><span>✍️</span> <strong>Index Finger:</strong> Emit drawing particles.</li>
+<li><span>🖐️</span> <strong>Open Palm:</strong> Engage spatial eraser.</li>
+<li><span>✨</span> <strong>Dual Hands:</strong> Generate plasma energy thread between palms.</li>
+</ul>
+</div>
+<div class="glass-card hidden">
+<h3>FEATURES</h3>
+<p>Sub-50ms latency, skeletal mapping, and glassmorphic overlay synthesis. Calibrated for 30 FPS.</p>
+</div>
+</section>
+</main>
+<!-- APP INTERFACE (Hidden initially) -->
+<div class="hidden" id="app">
+<!-- UI Header Overlay -->
+<div id="app-ui">
+<div class="left-panel">
+<span class="ping"></span> <span id="fps-counter">FPS: 00</span>
+</div>
+<div class="right-panel">
+<button class="small-btn" id="btn-exit">ABORT MISSION (Q)</button>
+<button class="small-btn" id="btn-clear">CLEAR CANVAS (C)</button>
+</div>
+</div>
+<!-- Video Feed (Hidden, used as source) -->
+<video autoplay="" id="webcam" playsinline=""></video>
+<!-- 3-Layer Canvas System -->
+<div class="canvas-container">
+<!-- 1. Webcam feed + Landmarks -->
+<canvas id="uiCanvas"></canvas>
+<!-- 2. Glow effects + Energy Threads -->
+<canvas id="effectsCanvas"></canvas>
+<!-- 3. Persistent Drawing Strokes -->
+<canvas id="drawingCanvas"></canvas>
+</div>
+</div>
+<script src="script.js" type="module"></script>
+</body>
+</html>

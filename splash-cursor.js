@@ -11,19 +11,20 @@
 
   /* ── Config ──────────────────────────────── */
   const C = {
-    DENSITY_DISSIPATION : 1.65,
+    DENSITY_DISSIPATION : 0.50,
     VELOCITY_DISSIPATION: 2.50,
-    PRESSURE_ITERATIONS : 14,
-    CURL                : 12,
-    SPLAT_RADIUS        : 0.14,
-    SPLAT_FORCE         : 3200,
+    PRESSURE_ITERATIONS : 20,
+    CURL                : 3,
+    SPLAT_RADIUS        : 0.11,
+    SPLAT_FORCE         : 7000,
     COLOR_UPDATE_SPEED  : 8,
-    SHADING             : true,
     RAINBOW_MODE        : true,
     BASE_COLOR          : [0.66, 0.33, 0.97],   // #A855F7 in [0-1]
     SIM_RESOLUTION      : 128,
     DYE_RESOLUTION      : 768,
   };
+  const introSplats = 6;
+  let hue = 0;
 
   /* ── Canvas setup ────────────────────────── */
   const canvas = document.createElement('canvas');
@@ -34,6 +35,8 @@
     width         : '100%', height: '100%',
     pointerEvents : 'none',
     zIndex        : '9999',
+    mixBlendMode  : 'screen',
+    opacity       : '0.75',
   });
   canvas.setAttribute('aria-hidden', 'true');
   document.body.prepend(canvas);
@@ -49,9 +52,12 @@
   // A lightweight coloured trail for browsers without floating-point WebGL.
   function useCanvasTrail() {
     const layer = canvas.cloneNode();
+    layer.style.filter = 'blur(7px)';
     canvas.replaceWith(layer);
     const ctx = layer.getContext('2d');
     if (!ctx) return;
+    // The WebGL intro consumes the first few colours before the first move.
+    if (!hue) hue = introSplats * C.COLOR_UPDATE_SPEED * 0.004;
     const trail = [];
     let frame = 0;
     function draw(now) {
@@ -59,16 +65,15 @@
       while (trail.length && now - trail[0].time > 450) trail.shift();
       ctx.lineCap = 'round';
       let prev;
-      for (const {x,y,time} of trail) {
+      for (const {x,y,time,color} of trail) {
         const fade = 1 - Math.max(0, now - time) / 450;
-        const color = `hsl(${time / 5} 90% 55%)`;
         ctx.beginPath();
         if (prev && time - prev.time < 100) ctx.moveTo(prev.x, prev.y);
         else ctx.moveTo(x, y);
         ctx.lineTo(x, y);
         ctx.strokeStyle = color;
-        ctx.lineWidth = 18 * fade + 1;
-        ctx.globalAlpha = 0.52 * fade;
+        ctx.lineWidth = 32 * fade + 1;
+        ctx.globalAlpha = 0.9 * fade;
         ctx.shadowColor = color;
         ctx.shadowBlur = 14;
         ctx.stroke();
@@ -84,7 +89,9 @@
     window.addEventListener('resize', fit);
     window.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
-      trail.push({x:e.clientX,y:e.clientY,time:performance.now()});
+      const rgb = nextColor().map(channel => Math.round(channel * 255));
+      const color = `rgb(${rgb.join(',')})`;
+      trail.push({x:e.clientX,y:e.clientY,time:performance.now(),color});
       if (trail.length > 40) trail.shift();
       if (!frame) frame = requestAnimationFrame(draw);
     }, {passive:true});
@@ -160,7 +167,6 @@
     uniform sampler2D uTex;
     uniform vec2  uPoint;
     uniform vec2  uDelta;
-    uniform float uPaint;
     uniform vec3  uColor;
     uniform float uRadius;
     uniform float uAspect;
@@ -168,13 +174,15 @@
     void main(){
       vec2 p = vUv - uPoint.xy;
       p.x *= uAspect;
-      // Deposit along the entire motion since the last frame, even on fast swipes.
+      // Use the original round brush, bridging gaps only on fast moves.
       vec2 segment = uDelta * vec2(uAspect, 1.0);
-      float t = clamp(-dot(p, segment) / max(dot(segment, segment), 1e-8), 0.0, 1.0);
+      float span = max(length(segment), 1e-5);
+      float bridge = max(0.0, 1.0 - 1.6 * sqrt(uRadius) / span);
+      float t = clamp(-dot(p, segment) / (span * span), 0.0, bridge);
       p += t * segment;
       float splat = exp(-dot(p,p) / uRadius);
       vec3 base = texture2D(uTex, vUv).xyz;
-      gl_FragColor = vec4(base * (1.0 - uPaint * splat) + splat * uColor, 1.0);
+      gl_FragColor = vec4(base + splat * uColor, 1.0);
     }`;
 
   const F_ADVECT = `
@@ -234,7 +242,6 @@
       vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));
       float len = max(length(force), 0.0001);
       force = force / len * curl * C;
-      force.y *= -1.0;
       vec2 vel = texture2D(uVelocity, vUv).xy;
       gl_FragColor = vec4(vel + force * dt, 0.0, 1.0);
     }`;
@@ -272,28 +279,13 @@
   const F_DISPLAY = `
     precision highp float;
     uniform sampler2D uDye;
-    uniform vec2 texelSize;
-    uniform float shading;
     varying vec2 vUv;
-    varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;
     void main(){
-      vec3 c = texture2D(uDye, vUv).rgb;
-      if(shading > 0.5){
-        vec3 lc = texture2D(uDye, vL).rgb;
-        vec3 rc = texture2D(uDye, vR).rgb;
-        vec3 tc = texture2D(uDye, vT).rgb;
-        vec3 bc = texture2D(uDye, vB).rgb;
-        float dx = length(rc) - length(lc);
-        float dy = length(tc) - length(bc);
-        vec3 n = normalize(vec3(dx, dy, length(texelSize)));
-        vec3 light = vec3(0.0, 0.0, 1.0);
-        float diff = clamp(dot(n, light), 0.0, 1.0) * 0.5 + 0.5;
-        c *= diff;
-      }
-      /* Keep only the colour, make black areas fully transparent */
-      float brightness = max(c.r, max(c.g, c.b));
-      float alpha = min(0.68, brightness * 0.95);
-      gl_FragColor = vec4(c / max(brightness, 0.001), alpha);
+      // Preserve each colour channel under screen blending. Overlapping
+      // pastels brighten towards white without darkening the background.
+      vec3 c = clamp(texture2D(uDye, vUv).rgb, 0.0, 1.0);
+      float light = max(c.r, max(c.g, c.b));
+      gl_FragColor = vec4(c / max(light, 0.001), light);
     }`;
 
   /* ── Compile programs ────────────────────── */
@@ -393,7 +385,7 @@
   /* ── Splat ───────────────────────────────── */
   function splat(x, y, dx, dy, color) {
     const aspect = canvas.width / canvas.height;
-    const force = Math.min(C.SPLAT_FORCE, 140 / Math.max(0.001, Math.hypot(dx,dy)));
+    const force = Math.min(8 * C.SPLAT_FORCE, 2000 / Math.max(0.001, Math.hypot(dx,dy)));
 
     // velocity splat
     pSplat.use();
@@ -402,7 +394,6 @@
     gl.uniform1f(pSplat.uni('uAspect'), aspect);
     gl.uniform2f(pSplat.uni('uPoint'),  x, y);
     gl.uniform2f(pSplat.uni('uDelta'), dx, dy);
-    gl.uniform1f(pSplat.uni('uPaint'), 0);
     gl.uniform3f(pSplat.uni('uColor'),  dx * force, dy * force, 0);
     gl.uniform1f(pSplat.uni('uRadius'), C.SPLAT_RADIUS / 100);
     gl.uniform2fv(pSplat.uni('texelSize'), texelSize(velocity.read));
@@ -410,7 +401,6 @@
     velocity.swap();
 
     // dye splat
-    gl.uniform1f(pSplat.uni('uPaint'), 1);
     gl.uniform1i(pSplat.uni('uTex'),    dye.read.attach(0));
     gl.uniform3f(pSplat.uni('uColor'),  color[0], color[1], color[2]);
     gl.uniform1f(pSplat.uni('uRadius'), C.SPLAT_RADIUS / 100);
@@ -420,7 +410,6 @@
   }
 
   /* ── Rainbow color generator ─────────────── */
-  let hue = 0.68;
   function nextColor() {
     if (!C.RAINBOW_MODE) return C.BASE_COLOR;
     hue = (hue + C.COLOR_UPDATE_SPEED * 0.004) % 1;
@@ -433,7 +422,7 @@
     ];
     const rgb = vals[i % 6];
     // Push toward white: pastelStrength 0=vivid, 1=white
-    const p = 0.1;
+    const p = 0.42;
     return rgb.map(v => v * (1 - p) + p);
   }
 
@@ -465,7 +454,7 @@
   /* ── Main simulation step ────────────────── */
   let lastT = 0;
 
-  function step(dt) {
+  function step(dt, idle) {
     gl.disable(gl.BLEND);
 
     const simTS = texelSize(velocity.read);
@@ -526,10 +515,13 @@
     blit(velocity.write);
     velocity.swap();
 
-    // 7. Dye uses the same velocity grid and displacement as the fluid.
+    // 7. Keep the colour close to the pointer as it spreads.
+    gl.uniform2fv(pAdvect.uni('texelSize'), texelSize(dye.read));
     gl.uniform1i(pAdvect.uni('uVelocity'), velocity.read.attach(0));
     gl.uniform1i(pAdvect.uni('uSource'),   dye.read.attach(1));
-    gl.uniform1f(pAdvect.uni('dissipation'), 1 - C.DENSITY_DISSIPATION * dt);
+    // Fade the dye itself after a pause so moving again can't relight an old trail.
+    const decay = idle > 400 ? 3 : C.DENSITY_DISSIPATION;
+    gl.uniform1f(pAdvect.uni('dissipation'), 1 - decay * dt);
     blit(dye.write);
     dye.swap();
   }
@@ -537,9 +529,8 @@
   /* ── Render loop ─────────────────────────── */
   function render(ts) {
     frame = 0;
-    const dt = Math.min((ts - lastT) / 1000, 1 / 30);
+    const dt = Math.min((ts - lastT) / 1000, 0.016);
     lastT = ts;
-    step(dt);
 
     if (pointer) {
       const {x,y} = pointer;
@@ -549,13 +540,12 @@
       previous = pointer;
       pointer = null;
     }
+    step(dt, ts - lastInput);
 
     // Write straight alpha once. The browser composites this layer over the page.
     pDisplay.use();
     bindQuad(pDisplay);
-    gl.uniform2fv(pDisplay.uni('texelSize'), texelSize(dye.read));
     gl.uniform1i(pDisplay.uni('uDye'), dye.read.attach(0));
-    gl.uniform1f(pDisplay.uni('shading'), C.SHADING ? 1 : 0);
     blit(null);
 
     if (ts - lastInput < 3200) {
@@ -570,8 +560,8 @@
   }
 
   // Start with a brief burst of colour before the first pointer movement.
-  for (let i = 0; i < 6; i++) {
-    const angle = (i / 6) * Math.PI * 2;
+  for (let i = 0; i < introSplats; i++) {
+    const angle = (i / introSplats) * Math.PI * 2;
     splat(
       0.5 + Math.cos(angle) * 0.15,
       0.5 + Math.sin(angle) * 0.15,

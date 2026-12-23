@@ -4,28 +4,26 @@
  * Vanilla JS / WebGL — no dependencies
  *
  * Physics: Navier-Stokes incompressible fluid on GPU
- * Parameters match the React SplashCursor component API
  */
 
-(function initSplashCursor(cfg) {
-  if (matchMedia('(max-width: 900px) and (hover: none) and (pointer: coarse)').matches) return;
+(function initSplashCursor() {
+  if (matchMedia('(hover: none) and (pointer: coarse)').matches) return;
 
   /* ── Config ──────────────────────────────── */
-  const C = Object.assign({
-    DENSITY_DISSIPATION : 0.50,
+  const C = {
+    DENSITY_DISSIPATION : 1.65,
     VELOCITY_DISSIPATION: 2.50,
-    PRESSURE            : 0.20,
-    PRESSURE_ITERATIONS : 20,
-    CURL                : 3,
-    SPLAT_RADIUS        : 0.11,
-    SPLAT_FORCE         : 7000,
+    PRESSURE_ITERATIONS : 14,
+    CURL                : 12,
+    SPLAT_RADIUS        : 0.14,
+    SPLAT_FORCE         : 3200,
     COLOR_UPDATE_SPEED  : 8,
     SHADING             : true,
     RAINBOW_MODE        : true,
     BASE_COLOR          : [0.66, 0.33, 0.97],   // #A855F7 in [0-1]
     SIM_RESOLUTION      : 128,
-    DYE_RESOLUTION      : 1024,
-  }, cfg);
+    DYE_RESOLUTION      : 768,
+  };
 
   /* ── Canvas setup ────────────────────────── */
   const canvas = document.createElement('canvas');
@@ -36,9 +34,8 @@
     width         : '100%', height: '100%',
     pointerEvents : 'none',
     zIndex        : '9999',
-    mixBlendMode  : 'screen',
-    opacity       : '0.75',
   });
+  canvas.setAttribute('aria-hidden', 'true');
   document.body.prepend(canvas);
 
   /* ── WebGL context ───────────────────────── */
@@ -49,19 +46,64 @@
     alpha: true, premultipliedAlpha: false,
   });
 
-  if (!gl) { console.warn('SplashCursor: WebGL not supported'); return; }
+  // A lightweight coloured trail for browsers without floating-point WebGL.
+  function useCanvasTrail() {
+    const layer = canvas.cloneNode();
+    canvas.replaceWith(layer);
+    const ctx = layer.getContext('2d');
+    if (!ctx) return;
+    const trail = [];
+    let frame = 0;
+    function draw(now) {
+      ctx.clearRect(0, 0, layer.width, layer.height);
+      while (trail.length && now - trail[0].time > 450) trail.shift();
+      ctx.lineCap = 'round';
+      let prev;
+      for (const {x,y,time} of trail) {
+        const fade = 1 - Math.max(0, now - time) / 450;
+        const color = `hsl(${time / 5} 90% 55%)`;
+        ctx.beginPath();
+        if (prev && time - prev.time < 100) ctx.moveTo(prev.x, prev.y);
+        else ctx.moveTo(x, y);
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 18 * fade + 1;
+        ctx.globalAlpha = 0.52 * fade;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 14;
+        ctx.stroke();
+        prev = {x,y,time};
+      }
+      frame = trail.length ? requestAnimationFrame(draw) : 0;
+    }
+    function fit() {
+      layer.width = layer.clientWidth;
+      layer.height = layer.clientHeight;
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      trail.push({x:e.clientX,y:e.clientY,time:performance.now()});
+      if (trail.length > 40) trail.shift();
+      if (!frame) frame = requestAnimationFrame(draw);
+    }, {passive:true});
+  }
 
-  gl.getExtension('OES_texture_half_float');
-  gl.getExtension('OES_texture_half_float_linear');
-  gl.getExtension('EXT_color_buffer_float');
-  const halfFloat = gl.HALF_FLOAT || (gl.getExtension('OES_texture_half_float') || {}).HALF_FLOAT_OES;
-  const linearFiltering = gl.getExtension('OES_texture_half_float_linear') ||
-                          gl.getExtension('OES_texture_float_linear');
+  if (!gl) return useCanvasTrail();
+  const isWebGL2 = !!gl.texImage3D;
+  const halfFloat = gl.HALF_FLOAT || gl.getExtension('OES_texture_half_float')?.HALF_FLOAT_OES;
+  const renderable = isWebGL2 ? gl.getExtension('EXT_color_buffer_float') :
+    gl.getExtension('EXT_color_buffer_half_float');
+  if (!halfFloat || !renderable) return useCanvasTrail();
+  const linearFiltering = isWebGL2 || gl.getExtension('OES_texture_half_float_linear');
 
   /* ── Resize ──────────────────────────────── */
   function resize() {
-    canvas.width  = canvas.clientWidth  * devicePixelRatio | 0;
-    canvas.height = canvas.clientHeight * devicePixelRatio | 0;
+    // Soft fluid does not need a multi-megapixel buffer on high-DPI displays.
+    const scale = Math.min(1, 1600 / Math.max(canvas.clientWidth, canvas.clientHeight));
+    canvas.width  = Math.max(1, Math.round(canvas.clientWidth * scale));
+    canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale));
   }
   resize();
   window.addEventListener('resize', resize);
@@ -113,16 +155,12 @@
     }`;
 
   /* ── Fragment shaders ────────────────────── */
-  const F_COPY = `
-    precision mediump float;
-    uniform sampler2D uTex;
-    varying vec2 vUv;
-    void main(){ gl_FragColor = texture2D(uTex, vUv); }`;
-
   const F_SPLAT = `
     precision highp float;
     uniform sampler2D uTex;
     uniform vec2  uPoint;
+    uniform vec2  uDelta;
+    uniform float uPaint;
     uniform vec3  uColor;
     uniform float uRadius;
     uniform float uAspect;
@@ -130,9 +168,13 @@
     void main(){
       vec2 p = vUv - uPoint.xy;
       p.x *= uAspect;
+      // Deposit along the entire motion since the last frame, even on fast swipes.
+      vec2 segment = uDelta * vec2(uAspect, 1.0);
+      float t = clamp(-dot(p, segment) / max(dot(segment, segment), 1e-8), 0.0, 1.0);
+      p += t * segment;
       float splat = exp(-dot(p,p) / uRadius);
       vec3 base = texture2D(uTex, vUv).xyz;
-      gl_FragColor = vec4(base + splat * uColor, 1.0);
+      gl_FragColor = vec4(base * (1.0 - uPaint * splat) + splat * uColor, 1.0);
     }`;
 
   const F_ADVECT = `
@@ -192,6 +234,7 @@
       vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));
       float len = max(length(force), 0.0001);
       force = force / len * curl * C;
+      force.y *= -1.0;
       vec2 vel = texture2D(uVelocity, vUv).xy;
       gl_FragColor = vec4(vel + force * dt, 0.0, 1.0);
     }`;
@@ -249,12 +292,11 @@
       }
       /* Keep only the colour, make black areas fully transparent */
       float brightness = max(c.r, max(c.g, c.b));
-      float alpha = brightness * 0.6;        /* low alpha = light overlay */
-      gl_FragColor = vec4(c, alpha);
+      float alpha = min(0.68, brightness * 0.95);
+      gl_FragColor = vec4(c / max(brightness, 0.001), alpha);
     }`;
 
   /* ── Compile programs ────────────────────── */
-  const pCopy      = program(V_QUAD, F_COPY);
   const pSplat     = program(V_QUAD, F_SPLAT);
   const pAdvect    = program(V_QUAD, F_ADVECT);
   const pDiverg    = program(V_QUAD, F_DIVERGENCE);
@@ -314,15 +356,13 @@
   }
 
   /* ── Choose texture formats ──────────────── */
-  const isWebGL2 = !!gl.texImage3D;          // crude test
   const RGBA16F  = isWebGL2 ? 0x881A : gl.RGBA;   // GL_RGBA16F
   const RG16F    = isWebGL2 ? 0x822F : gl.RGBA;   // GL_RG16F
   const R16F     = isWebGL2 ? 0x822D : gl.RGBA;   // GL_R16F
   const RGBA     = gl.RGBA;
   const RG       = isWebGL2 ? 0x8227 : gl.RGBA;   // GL_RG
   const RED      = isWebGL2 ? 0x1903 : gl.RGBA;   // GL_RED
-  const FLOAT    = gl.FLOAT;
-  const fType    = halfFloat || FLOAT;
+  const fType    = halfFloat;
   const fFilter  = linearFiltering ? gl.LINEAR : gl.NEAREST;
 
   const simW = C.SIM_RESOLUTION, simH = C.SIM_RESOLUTION;
@@ -353,19 +393,24 @@
   /* ── Splat ───────────────────────────────── */
   function splat(x, y, dx, dy, color) {
     const aspect = canvas.width / canvas.height;
+    const force = Math.min(C.SPLAT_FORCE, 140 / Math.max(0.001, Math.hypot(dx,dy)));
 
     // velocity splat
     pSplat.use();
+    bindQuad(pSplat);
     gl.uniform1i(pSplat.uni('uTex'),    velocity.read.attach(0));
     gl.uniform1f(pSplat.uni('uAspect'), aspect);
     gl.uniform2f(pSplat.uni('uPoint'),  x, y);
-    gl.uniform3f(pSplat.uni('uColor'),  dx * C.SPLAT_FORCE, dy * C.SPLAT_FORCE, 0);
+    gl.uniform2f(pSplat.uni('uDelta'), dx, dy);
+    gl.uniform1f(pSplat.uni('uPaint'), 0);
+    gl.uniform3f(pSplat.uni('uColor'),  dx * force, dy * force, 0);
     gl.uniform1f(pSplat.uni('uRadius'), C.SPLAT_RADIUS / 100);
     gl.uniform2fv(pSplat.uni('texelSize'), texelSize(velocity.read));
     blit(velocity.write);
     velocity.swap();
 
     // dye splat
+    gl.uniform1f(pSplat.uni('uPaint'), 1);
     gl.uniform1i(pSplat.uni('uTex'),    dye.read.attach(0));
     gl.uniform3f(pSplat.uni('uColor'),  color[0], color[1], color[2]);
     gl.uniform1f(pSplat.uni('uRadius'), C.SPLAT_RADIUS / 100);
@@ -375,8 +420,7 @@
   }
 
   /* ── Rainbow color generator ─────────────── */
-  let hue = 0;
-  // Pastel rainbow — light, airy colors that match the #e9e8f2 bg
+  let hue = 0.68;
   function nextColor() {
     if (!C.RAINBOW_MODE) return C.BASE_COLOR;
     hue = (hue + C.COLOR_UPDATE_SPEED * 0.004) % 1;
@@ -389,47 +433,34 @@
     ];
     const rgb = vals[i % 6];
     // Push toward white: pastelStrength 0=vivid, 1=white
-    const p = 0.42;
+    const p = 0.1;
     return rgb.map(v => v * (1 - p) + p);
   }
 
   /* ── Pointer tracking ────────────────────── */
-  const pointer = { x:0.5, y:0.5, dx:0, dy:0, down:false, moved:false };
+  let pointer = null, previous = null;
+  let frame = 0, lastInput = 0;
 
-  function norm(e) {
-    const r = canvas.getBoundingClientRect();
-    return {
-      x: (e.clientX - r.left) / r.width,
-      y: 1 - (e.clientY - r.top)  / r.height,
-    };
+  function trackPointer(e) {
+    if (e.pointerType === 'touch' || !canvas.clientWidth || !canvas.clientHeight) return;
+    pointer = {x: e.clientX / canvas.clientWidth, y: 1 - e.clientY / canvas.clientHeight};
+    const now = performance.now();
+    if (now - lastInput > 180) previous = null;
+    lastInput = now;
+    if (!frame) frame = requestAnimationFrame(render);
   }
 
-  window.addEventListener('mousemove', e => {
-    const p = norm(e);
-    pointer.dx = (p.x - pointer.x) * 8;
-    pointer.dy = (p.y - pointer.y) * 8;
-    pointer.x  = p.x;
-    pointer.y  = p.y;
-    pointer.moved = true;
-  });
-
-  window.addEventListener('mousedown', e => {
-    pointer.down = true;
-  });
-  window.addEventListener('mouseup', () => {
-    pointer.down = false;
-  });
-
-  window.addEventListener('touchmove', e => {
-    e.preventDefault();
-    const t = e.touches[0];
-    const p = norm(t);
-    pointer.dx = (p.x - pointer.x) * 8;
-    pointer.dy = (p.y - pointer.y) * 8;
-    pointer.x  = p.x;
-    pointer.y  = p.y;
-    pointer.moved = true;
-  }, { passive: false });
+  // No touch listeners or gesture cancellation, even after rotation or resizing.
+  window.addEventListener('pointermove', trackPointer, { passive:true });
+  window.addEventListener('pointerdown', trackPointer, { passive:true });
+  document.documentElement.addEventListener('pointerleave', () => { previous = null; });
+  canvas.addEventListener('webglcontextlost', () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener('pointermove', trackPointer);
+    window.removeEventListener('pointerdown', trackPointer);
+    window.removeEventListener('resize', resize);
+    useCanvasTrail();
+  }, { once:true });
 
   /* ── Main simulation step ────────────────── */
   let lastT = 0;
@@ -438,7 +469,6 @@
     gl.disable(gl.BLEND);
 
     const simTS = texelSize(velocity.read);
-    const dyeTS = texelSize(dye.read);
 
     // 1. Curl
     pCurl.use();
@@ -496,8 +526,7 @@
     blit(velocity.write);
     velocity.swap();
 
-    // 7. Advect dye
-    gl.uniform2fv(pAdvect.uni('texelSize'), dyeTS);
+    // 7. Dye uses the same velocity grid and displacement as the fluid.
     gl.uniform1i(pAdvect.uni('uVelocity'), velocity.read.attach(0));
     gl.uniform1i(pAdvect.uni('uSource'),   dye.read.attach(1));
     gl.uniform1f(pAdvect.uni('dissipation'), 1 - C.DENSITY_DISSIPATION * dt);
@@ -507,58 +536,50 @@
 
   /* ── Render loop ─────────────────────────── */
   function render(ts) {
-    requestAnimationFrame(render);
-
-    const dt = Math.min((ts - lastT) / 1000, 0.016);
+    frame = 0;
+    const dt = Math.min((ts - lastT) / 1000, 1 / 30);
     lastT = ts;
-
-    // Inject splat when pointer moved
-    if (pointer.moved) {
-      splat(pointer.x, pointer.y, pointer.dx, pointer.dy, nextColor());
-      pointer.moved = false;
-    }
-
     step(dt);
 
-    // Draw to screen — transparent over page background
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.clearColor(0, 0, 0, 0);   // fully transparent clear
-    gl.clear(gl.COLOR_BUFFER_BIT);
+    if (pointer) {
+      const {x,y} = pointer;
+      const dx = previous ? x - previous.x : 0;
+      const dy = previous ? y - previous.y : 0;
+      splat(x, y, dx, dy, nextColor());
+      previous = pointer;
+      pointer = null;
+    }
 
+    // Write straight alpha once. The browser composites this layer over the page.
     pDisplay.use();
     bindQuad(pDisplay);
     gl.uniform2fv(pDisplay.uni('texelSize'), texelSize(dye.read));
     gl.uniform1i(pDisplay.uni('uDye'), dye.read.attach(0));
     gl.uniform1f(pDisplay.uni('shading'), C.SHADING ? 1 : 0);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    blit(null);
+
+    if (ts - lastInput < 3200) {
+      frame = requestAnimationFrame(render);
+    } else {
+      // Let the GPU rest once the trail has faded.
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, dye.read.fbo);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
   }
 
-  // Warm up with a few splats so fluid is visible from start
+  // Start with a brief burst of colour before the first pointer movement.
   for (let i = 0; i < 6; i++) {
     const angle = (i / 6) * Math.PI * 2;
     splat(
       0.5 + Math.cos(angle) * 0.15,
       0.5 + Math.sin(angle) * 0.15,
-      Math.cos(angle) * 0.4,
-      Math.sin(angle) * 0.4,
+      Math.cos(angle) * 0.025,
+      Math.sin(angle) * 0.025,
       nextColor()
     );
   }
-
-  requestAnimationFrame(render);
-
-})({
-  DENSITY_DISSIPATION : 0.5,
-  VELOCITY_DISSIPATION: 2.5,
-  PRESSURE            : 0.2,
-  CURL                : 3,
-  SPLAT_RADIUS        : 0.11,
-  SPLAT_FORCE         : 7000,
-  COLOR_UPDATE_SPEED  : 8,
-  SHADING             : true,
-  RAINBOW_MODE        : true,
-  BASE_COLOR          : [0.66, 0.33, 0.97],
-});
+  lastInput = performance.now();
+  frame = requestAnimationFrame(render);
+})();

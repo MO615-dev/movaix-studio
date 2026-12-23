@@ -4,18 +4,22 @@
 ════════════════════════════════════════════ */
 
 // ── Blob cursor (disabled on homepage — SplashCursor WebGL handles it) ────────
-const phoneLayout = matchMedia('(max-width: 900px) and (hover: none) and (pointer: coarse)').matches;
+const touchScreen = matchMedia('(hover: none) and (pointer: coarse)');
+const compactLayout = matchMedia('(max-width: 900px)');
 
 const blob = document.getElementById('cursorBlob');
-if (!phoneLayout && blob) {
+if (!touchScreen.matches && blob) {
   let bx = window.innerWidth / 2, by = window.innerHeight / 2;
   let tx = bx, ty = by;
 
-  document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    tx = e.clientX; ty = e.clientY;
+  });
 
   (function animBlob() {
-    bx += (tx - bx) * 0.085;
-    by += (ty - by) * 0.085;
+    bx += (tx - bx) * 0.28;
+    by += (ty - by) * 0.28;
     blob.style.left = bx + 'px';
     blob.style.top  = by + 'px';
     requestAnimationFrame(animBlob);
@@ -30,11 +34,16 @@ if (!phoneLayout && blob) {
 // ── Canvas cursor glow on hero background ────────────────────────────────────
 const glowCanvas = document.getElementById('glowCanvas');
 let gCtx, gW, gH;
-if (!phoneLayout && glowCanvas) {
+if (!touchScreen.matches && glowCanvas) {
   gCtx = glowCanvas.getContext('2d');
+  let glowFrame = 0;
+  function queueGlow() {
+    if (!glowFrame) glowFrame = requestAnimationFrame(drawGlow);
+  }
   function resizeGlow() {
     gW = glowCanvas.width  = window.innerWidth;
     gH = glowCanvas.height = window.innerHeight;
+    queueGlow();
   }
   resizeGlow();
   window.addEventListener('resize', resizeGlow);
@@ -46,14 +55,17 @@ if (!phoneLayout && glowCanvas) {
   ];
 
   let mx = gW / 2, my = gH / 2;
-  window.addEventListener('mousemove', e => {
+  window.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
     mx = e.clientX; my = e.clientY;
     glowOrbs[0].tx = mx;       glowOrbs[0].ty = my;
     glowOrbs[1].tx = mx + 60;  glowOrbs[1].ty = my - 40;
     glowOrbs[2].tx = mx - 50;  glowOrbs[2].ty = my + 30;
+    queueGlow();
   });
 
-  (function drawGlow() {
+  function drawGlow() {
+    glowFrame = 0;
     gCtx.clearRect(0, 0, gW, gH);
     glowOrbs.forEach(o => {
       o.x += (o.tx - o.x) * o.speed;
@@ -67,19 +79,22 @@ if (!phoneLayout && glowCanvas) {
       gCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
       gCtx.fill();
     });
-    requestAnimationFrame(drawGlow);
-  })();
+    if (glowOrbs.some(o => Math.abs(o.tx-o.x) + Math.abs(o.ty-o.y) > 0.5)) queueGlow();
+  }
 }
 
 // ── Magnetic pull on .mag elements ─────────────────────────────────────────
-if (!phoneLayout) document.querySelectorAll('.mag').forEach(el => {
-  el.addEventListener('mousemove', e => {
+document.querySelectorAll('.mag').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    if (compactLayout.matches || e.pointerType === 'touch') return;
     const r = el.getBoundingClientRect();
     const dx = (e.clientX - (r.left + r.width / 2)) * .32;
     const dy = (e.clientY - (r.top + r.height / 2)) * .32;
     el.style.transform = `translate(${dx}px,${dy}px)`;
   });
-  el.addEventListener('mouseleave', () => el.style.transform = '');
+  const reset = () => el.style.transform = '';
+  el.addEventListener('pointerleave', reset);
+  compactLayout.addEventListener('change', reset);
 });
 
 // ── Fullscreen menu ─────────────────────────────────────────────────────────
@@ -115,12 +130,18 @@ if (navbar) {
 
 // ── Floating WhatsApp button appears after the hero CTA ──────────────────────
 const waFloat = document.getElementById('waFloat');
+const contactSec = document.getElementById('contact');
 if (waFloat) {
   const toggleWaFloat = () => {
     waFloat.classList.toggle('visible', window.scrollY > window.innerHeight * 0.55);
   };
   toggleWaFloat();
   window.addEventListener('scroll', toggleWaFloat, { passive: true });
+  if (contactSec) {
+    new IntersectionObserver(([entry]) => {
+      waFloat.classList.toggle('over-contact', entry.isIntersecting);
+    }).observe(contactSec);
+  }
 }
 
 // ── Scroll reveal ────────────────────────────────────────────────────────────
@@ -152,23 +173,29 @@ document.querySelectorAll('.proj-item').forEach(c => projIO.observe(c));
 
 // ── Parallax hero heading on scroll ────────────────────────────────────────
 const heroH1 = document.querySelector('.hero-h1');
-if (!phoneLayout && heroH1) window.addEventListener('scroll', () => {
-  const y = scrollY;
-  heroH1.style.transform = `translateY(${y * 0.18}px)`;
-  heroH1.style.opacity = Math.max(0, 1 - y / 600);
-}, { passive: true });
+if (heroH1) {
+  const updateHero = () => {
+    const parallax = !compactLayout.matches && !touchScreen.matches;
+    heroH1.style.transform = parallax ? `translateY(${scrollY * 0.18}px)` : '';
+    heroH1.style.opacity = parallax ? Math.max(0, 1 - scrollY / 600) : '';
+  };
+  window.addEventListener('scroll', updateHero, { passive: true });
+  compactLayout.addEventListener('change', updateHero);
+  touchScreen.addEventListener('change', updateHero);
+}
 
 // ── Ticker: pause on hover ────────────────────────────────────────────────
 const ticker = document.querySelector('.ticker');
 if (ticker) {
-  ticker.addEventListener('mouseenter', () => ticker.style.animationPlayState = 'paused');
-  ticker.addEventListener('mouseleave', () => ticker.style.animationPlayState = 'running');
+  ticker.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') ticker.style.animationPlayState = 'paused';
+  });
+  ticker.addEventListener('pointerleave', () => ticker.style.animationPlayState = 'running');
 }
 
 // ── Plan Selection & Form Scrolling ──────────────────────────────────────────
 const planBtns = document.querySelectorAll('.plan-btn');
 const waPlanSelect = document.getElementById('waPlan');
-const contactSec   = document.getElementById('contact');
 
 planBtns.forEach(btn => {
   btn.addEventListener('click', (e) => {
@@ -250,7 +277,7 @@ if (waForm) {
 }
 
 // Pause offscreen footage on phones. Desktop keeps native looping autoplay.
-if (phoneLayout) {
+if (touchScreen.matches) {
   const videoObserver = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) {

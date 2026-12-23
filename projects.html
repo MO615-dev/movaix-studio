@@ -24,10 +24,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css?v=touch3"/>
   <style>
     /* ── Page Hero ── */
-    body { cursor: none; background: #f5f4f0; }
+    body { background: #f5f4f0; }
+    @media (hover:hover) and (pointer:fine) {
+      body { cursor:none; }
+    }
 
     .page-hero {
       padding: 180px 48px 80px;
@@ -112,7 +116,7 @@
       position: relative;
       overflow: hidden;
       aspect-ratio: 4/3;
-      cursor: none;
+      cursor: inherit;
       background: #111;
     }
     .proj-card::after {
@@ -198,13 +202,15 @@
     .proj-card::after { background:linear-gradient(transparent 36%,rgba(0,0,0,.95)); }
     .proj-card-name { display:block; }
     .proj-card-cat, .proj-card-num { color:#eee; }
-    #preview { margin:auto; width:min(92vw,960px); max-height:90dvh; border:0; border-radius:16px; background:#111; color:white; cursor:auto; }
+    #preview { margin:auto; width:min(92vw,960px); max-height:90dvh; overscroll-behavior:contain; border:0; border-radius:16px; background:#111; color:white; cursor:auto; }
     #preview::backdrop { background:#000b; }
     #preview img { display:block; width:100%; max-height:62vh; object-fit:contain; }
-    #preview button { position:absolute; right:12px; top:12px; border:none; border-radius:50%; width:42px; height:42px; font-size:26px; cursor:pointer; background:white; color:black; }
+    #preview form { position:sticky; top:0; z-index:1; }
+    #preview button { position:absolute; right:12px; top:12px; border:none; border-radius:50%; width:44px; height:44px; font-size:26px; cursor:pointer; background:white; color:black; }
     #preview h2 { margin:20px 24px 8px; }
     #preview p { margin:0 24px 24px; line-height:1.5; }
-    body:has(#preview[open]) { overflow:hidden; }
+    body:has(#preview[open]) { overflow:hidden; cursor:auto; }
+    body:has(#preview[open]) :is(#morphCursor,.trail-dot) { visibility:hidden; }
 
     /* ── Stats row below grid ── */
     .proj-stats {
@@ -384,7 +390,7 @@
    - Speed: scales up on fast movement
 ═══════════════════════════════════════════════════════ */
 
-if (!matchMedia('(max-width: 900px) and (hover: none) and (pointer: coarse)').matches) {
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 const morphEl  = document.getElementById('morphCursor');
 const mainEl   = document.getElementById('cursorMain');
 
@@ -396,7 +402,8 @@ let prevX = cx, prevY = cy;  // for velocity calc
 let isOnProject = false;
 
 // ── Track mouse ──────────────────────────────────────
-document.addEventListener('mousemove', e => {
+document.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
   tx = e.clientX;
   ty = e.clientY;
 });
@@ -446,9 +453,9 @@ function animate(time) {
 
   const speed = Math.sqrt(vx * vx + vy * vy);
 
-  // Lerp main cursor to mouse — snappier than trail
-  cx += (tx - cx) * 0.12;
-  cy += (ty - cy) * 0.12;
+  // The hotspot follows the pointer exactly. Only the dots trail behind.
+  cx = tx;
+  cy = ty;
 
   // Position the main cursor element
   mainEl.style.left = cx + 'px';
